@@ -60,14 +60,14 @@ with sync_playwright() as pw:
     go('team/')
     assert not p.locator('main > :first-child img').count()
     assert p.locator('.title-band h1').is_visible()
-    p.locator('.detail a[href^="#"]').click()
+    assert not p.get_by_text('Meet the team',exact=True).count()
     assert p.locator('h3').all_text_contents()[-2:]==['Alexander Staikov','Prakash Muniyal']
     for name in p.locator('main h3').all_text_contents():
         trigger=p.get_by_role('button',name=f'View profile: {name}')
         trigger.click()
         profile=p.get_by_role('dialog',name=name)
         profile.wait_for()
-        assert p.url.endswith('/team/#people') and profile.locator('p').count()>1
+        assert p.url.endswith('/team/') and profile.locator('p').count()>1
         p.keyboard.press('Escape')
         profile.wait_for(state='hidden')
         assert trigger.evaluate('e=>e===document.activeElement')
