@@ -317,18 +317,7 @@ small {
   aspect-ratio: 1;
   margin-bottom: 22px;
 }
-.team article:has(details[open]) {
-  grid-column: 1/-1;
-}
-.team article:has(details[open]) img {
-  width: min(280px, 100%);
-  float: left;
-  margin-right: 4vw;
-}
-.team details {
-  margin-top: 14px;
-  overflow-wrap: anywhere;
-}
+
 .logos {
   flex-wrap: wrap;
   gap: 5vw;
@@ -420,10 +409,7 @@ textarea {
   .team {
     row-gap: 36px;
   }
-  .team article:has(details[open]) img {
-    float: none;
-    width: 100%;
-  }
+
   .pane {
   }
   .scope h3 {
@@ -571,6 +557,9 @@ footer summary {
   min-height: 56px;
   border-bottom: 1px solid #8886;
   color: inherit;
+}
+footer summary {
+  border-bottom: none;
 }
 nav details a {
   display: flex;
@@ -817,4 +806,52 @@ dialog.closing {
   .rail a {
     flex-basis: 56%;
   }
+}
+.legal-links a:last-child {
+  font-size: 28px;
+  line-height: 1;
+  justify-content: center;
+  min-width: 44px;
+  margin-left: auto;
+}
+.profile {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-top: 12px;
+  color: var(--blue);
+  background: #eff2f7;
+}
+.profile:hover,
+.profile:focus-visible {
+  background: var(--blue);
+  color: white;
+}
+.biography img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.biography h1 {
+  font-size: clamp(32px, 4vw, 64px);
+}
+.biography {
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+.scope ol {
+  padding-left: 2.5rem;
+  list-style: decimal-leading-zero;
+  margin: 24px 0 42px;
+}
+.scope ol li::marker {
+  font-weight: 700;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.scope ol li {
+  padding-left: 12px;
+}
+.scope .pane section {
+  margin-top: 42px;
 }

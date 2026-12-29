@@ -11,7 +11,7 @@ with sync_playwright() as pw:
         assert p.goto('http://127.0.0.1:4182/'+path).ok
         p.evaluate('document.fonts.ready')
         assert not p.locator('.kicker').count()
-        assert not set('↖↗↘↙').intersection(p.locator('body').inner_text()), path
+        assert not set('↖↗↘↙←→↓').intersection(p.locator('body').inner_text()), path
         assert p.locator('header').evaluate('e=>getComputedStyle(e).borderRadius')=='0px'
     def shot(name):
         if 'SHOTS' in os.environ: p.screenshot(path=os.environ['SHOTS']+name+'.jpg',quality=92)
@@ -37,7 +37,13 @@ with sync_playwright() as pw:
         p.wait_for_url('**/'+path)
         p.locator('a[href="#scope"]').click()
         assert p.url.endswith('#scope')
-        p.get_by_text('Back to overview').click()
+        assert not p.locator('a[href="#overview"]').count()
+        if 'interim-management' in path:
+            assert p.locator('#scope ol li h3').all_text_contents()==['Assess & Align','Lead & Stabilise','Improve & Deliver','Handover & Sustain']
+        top=p.get_by_role('link',name='Back to top')
+        assert top.inner_text()=='↑'
+        top.click()
+        p.wait_for_function('scrollY===0')
         p.locator('.detail .back').click()
         p.wait_for_function("location.pathname==='/' && location.hash==='#services'")
     go('expertise/')
@@ -46,14 +52,18 @@ with sync_playwright() as pw:
         assert el.evaluate('(e)=>{e.scrollTop=100;return e.scrollTop>0}')
     go('team/')
     assert p.locator('h3').all_text_contents()[-2:]==['Alexander Staikov','Prakash Muniyal']
-    p.locator('main summary').nth(2).click()
-    assert p.get_by_text('Visit LinkedIn').last.is_visible()
+    for name in p.locator('main h3').all_text_contents():
+        p.get_by_role('link',name=f'View profile: {name}').click()
+        assert p.locator('h1').inner_text()==name
+        assert p.locator('main p').count()>1
+        p.get_by_role('link',name='Back to team').click()
+    assert p.request.get('http://127.0.0.1:4182/references/').status==404
     go('contact/')
     assert not p.locator('form').evaluate('f=>f.checkValidity()')
     assert not p.locator('main img, main address').count()
     go('about-us/')
     assert p.locator('address').is_visible() and p.locator('.map img').evaluate('e=>e.naturalWidth>0')
-    for path in ['', 'expertise/', 'about-us/', 'approach/', 'team/', 'contact/', 'references/', 'privacy-policy/', 'imprint/',*paths]:
+    for path in ['', 'expertise/', 'about-us/', 'approach/', 'team/', 'contact/', 'privacy-policy/', 'imprint/',*paths]:
         go(path)
         for w in [320,360,390,414,768,1024,1440]:
             p.set_viewport_size({'width':w,'height':844})
