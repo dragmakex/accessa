@@ -72,8 +72,9 @@ with sync_playwright() as pw:
                 p.locator('dialog nav').wait_for()
                 if path not in ['privacy-policy/', 'imprint/']:
                     assert p.locator('dialog nav a[aria-current="page"]').count()==1
+                assert p.locator('nav a,nav summary').evaluate_all("els=>els.every(e=>{const s=getComputedStyle(e);return s.borderBottomWidth==='0px'&&s.boxShadow==='none'&&s.textDecorationLine==='none'})")
                 p.locator('dialog summary').first.click()
-                assert p.locator('dialog details a').first.is_visible()
+                p.locator('dialog details a').first.wait_for(state='visible')
                 p.keyboard.press('Escape')
                 assert not p.locator('dialog').is_visible()
                 if path in ['', 'about-us/', 'approach/']:

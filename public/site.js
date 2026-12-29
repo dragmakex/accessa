@@ -1,8 +1,17 @@
 "use strict";
 const menu = document.querySelector(".menu");
 const drawer = document.querySelector("#drawer");
+const header = document.querySelector("header");
+function updateHeader() {
+  header.classList.toggle("compact", scrollY > 96);
+}
+window.addEventListener("scroll", updateHeader, { passive: true });
+updateHeader();
+for (const group of drawer.querySelectorAll("details"))
+  group.name = "navigation";
 menu.onclick = () => {
   drawer.showModal();
+  drawer.scrollTop = 0;
   menu.setAttribute("aria-expanded", "true");
 };
 function dismiss() {
@@ -24,6 +33,7 @@ drawer.onclose = () => {
   drawer.classList.remove("closing");
   menu.setAttribute("aria-expanded", "false");
   menu.focus({ preventScroll: true });
+  for (const group of drawer.querySelectorAll("details")) group.open = false;
 };
 const current = location.pathname;
 for (const link of drawer.querySelectorAll("a"))
