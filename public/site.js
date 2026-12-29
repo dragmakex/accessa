@@ -149,13 +149,36 @@ if (rail) {
       rail.matches(":focus-within,:active")
     )
       return;
-    timer = setTimeout(rotate, 3000);
+    timer = setTimeout(rotate, 2200);
+  }
+  let frame;
+  function stopSlide() {
+    cancelAnimationFrame(frame);
+    rail.style.removeProperty("scroll-snap-type");
   }
   function rotate() {
     if (drawer.open || rail.matches(":focus-within,:active")) return;
-    if (!advance(1)) rail.scrollTo({ left: 0, behavior: "instant" });
-    schedule();
+    const from = rail.scrollLeft;
+    const to = nextPosition(1) ?? 0;
+    const start = performance.now();
+    const duration = to === 0 ? 780 : 580;
+    // Native snapping would pull intermediate frames back to a card edge.
+    rail.style.scrollSnapType = "none";
+    function slide(now) {
+      const progress = Math.min(1, Math.max(0, (now - start) / duration));
+      const eased = (1 - Math.cos(Math.PI * progress)) / 2;
+      rail.scrollLeft = from + (to - from) * eased;
+      if (progress < 1) frame = requestAnimationFrame(slide);
+      else {
+        stopSlide();
+        schedule();
+      }
+    }
+    frame = requestAnimationFrame(slide);
   }
+  for (const event of ["pointerdown", "focusin", "wheel", "keydown"])
+    rail.addEventListener(event, stopSlide, { passive: true });
+  reduced.addEventListener("change", stopSlide);
   new IntersectionObserver(
     ([entry]) => {
       visible = entry.intersectionRatio >= 0.4;
@@ -176,15 +199,17 @@ if (rail) {
   document.addEventListener("visibilitychange", schedule);
   reduced.addEventListener("change", schedule);
   drawer.addEventListener("toggle", schedule);
-  function advance(direction) {
+  function nextPosition(direction) {
     const end = rail.scrollWidth - rail.clientWidth;
     const positions = [...rail.children].map((card) =>
       Math.min(end, card.offsetLeft),
     );
-    const target =
-      direction > 0
-        ? positions.find((x) => x > rail.scrollLeft + 2)
-        : positions.findLast((x) => x < rail.scrollLeft - 2);
+    return direction > 0
+      ? positions.find((x) => x > rail.scrollLeft + 2)
+      : positions.findLast((x) => x < rail.scrollLeft - 2);
+  }
+  function advance(direction) {
+    const target = nextPosition(direction);
     if (target === undefined) return false;
     rail.scrollTo({
       left: target,
