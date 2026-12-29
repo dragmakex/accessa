@@ -73,11 +73,13 @@ with sync_playwright() as pw:
     p.evaluate("document.addEventListener('click',e=>{if(e.target.protocol==='mailto:'){e.preventDefault();window.draft=e.target.href}})")
     for key,value in dict(title='Q&A + Zürich?',message='Hello #1\nA&B',name='Test',mail='test@example.org').items():
         p.locator(f'[name="{key}"]').fill(value)
-    p.get_by_role('button',name='Open email draft').click()
+    p.get_by_role('button',name='Send',exact=True).click()
+    assert not p.locator('form button ~ *').count()
     draft=urlsplit(p.evaluate('window.draft'))
     assert draft.scheme=='mailto' and draft.path=='info@accessa.ch'
     assert parse_qs(draft.query)==dict(subject=['Q&A + Zürich?'],body=['Hello #1\r\nA&B\r\n\r\nTest\r\ntest@example.org'])
     go('about-us/')
+    assert not p.locator('a.map, .map a').count()
     assert p.locator('address').is_visible() and p.locator('.map img').evaluate('e=>e.naturalWidth>0')
     for path in ['', 'expertise/', 'about-us/', 'approach/', 'team/', 'contact/', 'privacy-policy/', 'imprint/',*paths]:
         go(path)

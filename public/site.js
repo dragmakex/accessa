@@ -153,14 +153,7 @@ if (rail) {
   }
   function rotate() {
     if (drawer.open || rail.matches(":focus-within,:active")) return;
-    // Recycle only cards that are entirely offscreen. Keep the same visible pixels.
-    const stride = rail.children[1].offsetLeft;
-    if (rail.scrollLeft >= 2 * stride - 2) {
-      const left = rail.scrollLeft - stride;
-      rail.append(rail.firstElementChild);
-      rail.scrollTo({ left, behavior: "instant" });
-    }
-    advance(1);
+    if (!advance(1)) rail.scrollTo({ left: 0, behavior: "instant" });
     schedule();
   }
   new IntersectionObserver(
@@ -257,7 +250,7 @@ if (contact)
     event.preventDefault();
     const data = new FormData(contact);
     const body = `${data.get("message").replace(/\r?\n/g, "\r\n")}\r\n\r\n${data.get("name")}\r\n${data.get("mail")}`;
-    const link = contact.querySelector(".mail-note a").cloneNode();
+    const link = document.createElement("a");
     link.href = `${contact.action}?subject=${encodeURIComponent(data.get("title"))}&body=${encodeURIComponent(body)}`;
     contact.append(link);
     link.click();

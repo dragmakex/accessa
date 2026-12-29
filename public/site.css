@@ -15,8 +15,9 @@
   box-sizing: border-box;
 }
 html {
+  --ease: cubic-bezier(0.25, 1, 0.5, 1);
   --blue: #3333cc;
-  --ink: #152c47;
+  --ink: #231e1f;
   --edge: max(6.7vw, (100vw - 1360px)/2);
   scroll-behavior: smooth;
   scroll-padding-top: 104px;
@@ -83,7 +84,7 @@ address a,
   color: var(--blue);
 }
 :focus-visible {
-  outline: 3px solid #269eff;
+  outline: 3px solid #316fb3;
   outline-offset: 3px;
 }
 img {
@@ -147,7 +148,7 @@ a[aria-current] {
   margin-top: 22px;
 }
 .cta:hover {
-  background: #202196;
+  background: #152c47;
   color: white;
   transform: translateY(-2px);
 }
@@ -188,8 +189,8 @@ a[aria-current] {
   content: "";
   z-index: -1;
   background:
-    linear-gradient(0deg, #071d37b8, transparent 83%),
-    linear-gradient(90deg, #05193370, transparent 90%);
+    linear-gradient(0deg, #152c47b8, transparent 83%),
+    linear-gradient(90deg, #152c4770, transparent 90%);
 }
 .hero h1 {
   font-size: clamp(40px, 4.2vw, 76px);
@@ -199,8 +200,7 @@ a[aria-current] {
   text-wrap: pretty;
 }
 .hero h1 span,
-.front,
-footer details[open] > *:not(summary) {
+.front {
   display: block;
   animation: rise 0.75s cubic-bezier(0.2, 0.8, 0.25, 1);
 }
@@ -264,13 +264,13 @@ small {
 .scope {
   padding-top: 7vw;
 }
-.scope ul {
+ul {
   list-style: square;
 }
 .scope li,
 .step {
   padding: 18px 0;
-  border-top: 1px solid #c5d0dc;
+  border-top: 1px solid #231e1f33;
   gap: 24px;
 }
 .scope h3,
@@ -285,7 +285,7 @@ small {
   margin-top: 3rem;
 }
 .area {
-  background: #f3f6fa;
+  background: #316fb30a;
   overflow: hidden;
 }
 .area img {
@@ -300,13 +300,13 @@ small {
   padding: 0 3% 0 1%;
   height: 35svh;
   overflow: auto;
-  scrollbar-color: #929ad7 #eef2fa;
+  scrollbar-color: #316fb3 #316fb310;
 }
 .scroll li {
   margin: 12px 0;
 }
-.scroll ul {
-  padding-left: 20px;
+ul {
+  padding-inline-start: clamp(2rem, 5vw, 2.5rem);
 }
 .team {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -330,9 +330,7 @@ small {
 address {
   font-style: normal;
 }
-.map img {
-  margin-bottom: 16px;
-}
+
 .textlink {
   margin: 0 14px;
 }
@@ -348,7 +346,7 @@ input,
 textarea {
   display: block;
   width: 100%;
-  border: 1px solid #dce4ed;
+  border: 1px solid #231e1f55;
   padding: 14px;
   margin-top: 6px;
   color: inherit;
@@ -484,8 +482,7 @@ header {
   inset: clamp(12px, 2vw, 32px) var(--edge) auto;
   z-index: 5;
   height: clamp(50px, 5vw, 66px);
-  --ease: cubic-bezier(0.25, 1, 0.5, 1);
-  color: #101114;
+  color: #231e1f;
   pointer-events: none;
 }
 header::before {
@@ -552,7 +549,7 @@ dialog {
   max-height: none;
   width: min(440px, 93vw);
   height: 100dvh;
-  color: #141619;
+  color: #231e1f;
 }
 dialog[open] {
   animation: slide 1s cubic-bezier(0.25, 1, 0.5, 1);
@@ -563,7 +560,7 @@ dialog[open] {
   }
 }
 dialog::backdrop {
-  background: #080b1359;
+  background: #00000059;
   backdrop-filter: blur(5px);
 }
 nav {
@@ -593,13 +590,49 @@ footer summary:after {
   margin-left: auto;
 }
 footer details[open] summary:after {
-  content: "−";
+  transform: rotate(45deg);
+}
+.groups {
+  align-items: start;
+}
+footer summary:after {
+  transition: transform 0.45s var(--ease);
+}
+@supports (interpolate-size: allow-keywords) {
+  footer details::details-content {
+    interpolate-size: allow-keywords;
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      block-size 0.5s var(--ease),
+      opacity 0.35s ease,
+      content-visibility 0.5s allow-discrete;
+  }
+  footer details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  footer details[open] a {
+    animation: rise 0.5s var(--ease) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  footer details::details-content,
+  footer summary:after {
+    transition: none;
+  }
+}
+.biography li::marker {
+  color: white;
 }
 summary::-webkit-details-marker {
   display: none;
 }
 footer {
-  background: #090a0b;
+  background: #000;
   color: white;
   padding: 55px var(--edge) 32px;
 }
@@ -616,7 +649,7 @@ footer {
 .groups a {
   display: flex;
   font-size: 15px;
-  color: #dedfe2;
+  color: #ffffffdd;
 }
 footer a:hover {
   color: white;
@@ -624,7 +657,7 @@ footer a:hover {
 }
 .legal-links {
   margin-top: 42px;
-  border-top: 1px solid #555;
+  border-top: 1px solid #ffffff55;
   padding-top: 20px;
   display: flex;
   flex-wrap: wrap;
@@ -638,7 +671,7 @@ footer a:hover {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #08090b;
+  background: #000;
   color: white;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -665,10 +698,10 @@ footer a:hover {
     repeating-linear-gradient(
       123deg,
       transparent 0 90px,
-      #6675ff38 91px,
+      #316fb366 91px,
       transparent 92px 192px
     ),
-    linear-gradient(90deg, #030406db, transparent);
+    linear-gradient(90deg, #000000db, transparent);
 }
 .portrait {
   aspect-ratio: 1;
@@ -684,7 +717,7 @@ footer a:hover {
 }
 .detail .cta {
   padding: 0;
-  border-bottom: 3px solid #818bff;
+  border-bottom: 3px solid #ffffff;
   background: none;
   min-height: 44px;
   margin-top: 0;
@@ -735,10 +768,10 @@ footer a:hover {
       repeating-linear-gradient(
         123deg,
         transparent 0 65px,
-        #6675ff44 66px,
+        #316fb388 66px,
         transparent 67px 116px
       ),
-      linear-gradient(transparent, #030406ed 52%);
+      linear-gradient(transparent, #000000ed 52%);
   }
   .pictures .moving {
     height: 100vw;
@@ -763,7 +796,7 @@ dialog.closing {
 }
 .stack {
   color: white;
-  background: #090a0b;
+  background: #000;
   padding: clamp(98px, 9vw, 150px) var(--edge) 60px;
 }
 .stack h2 {
@@ -786,7 +819,7 @@ dialog.closing {
   min-width: 0;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  background: #191c20;
+  background: #231e1f;
   outline-offset: -4px;
   overflow: hidden;
 }
@@ -813,14 +846,14 @@ dialog.closing {
 }
 .rail p {
   font-size: clamp(16px, 1.3vw, 20px);
-  color: #d3d9e3;
+  color: #ffffffdd;
   margin: 0;
 }
 .stack .textlink {
   display: inline-block;
   margin-top: 32px;
   color: white;
-  border-bottom: 2px solid #919aff;
+  border-bottom: 2px solid #ffffff;
 }
 @media (min-width: 760px) {
   .rail a {
@@ -841,7 +874,7 @@ dialog.closing {
   height: 46px;
   margin-top: 12px;
   color: var(--blue);
-  background: #eff2f7;
+  background: #316fb310;
 }
 .profile:hover,
 .profile:focus-visible {
@@ -866,12 +899,12 @@ dialog.closing {
   padding-inline-start: clamp(2rem, 5vw, 2.5rem);
   margin: 24px 0 42px;
 }
-.scope li::marker {
+li::marker {
   font-weight: 700;
   color: var(--blue);
   font-variant-numeric: tabular-nums;
 }
-.scope li {
+li {
   padding-inline-start: clamp(8px, 2vw, 12px);
   overflow-wrap: anywhere;
 }
@@ -879,7 +912,6 @@ dialog.closing {
   margin-top: 42px;
 }
 dialog {
-  --ease: cubic-bezier(0.25, 1, 0.5, 1);
   --column: min(423px, 100%);
   width: min(423px, 100vw);
   overflow-x: hidden;
@@ -927,7 +959,7 @@ nav summary {
   list-style: none;
 }
 nav details a {
-  color: #42454a;
+  color: #231e1f;
   font-weight: 500;
   min-height: 48px;
 }
@@ -1035,7 +1067,7 @@ nav details a:nth-of-type(4) {
   width: 54px;
   height: 54px;
   font-size: 32px;
-  color: #111;
+  color: #231e1f;
   cursor: pointer;
 }
 .bio-head {
@@ -1043,7 +1075,7 @@ nav details a:nth-of-type(4) {
   align-items: center;
   gap: 4%;
   padding: 64px 6% 32px;
-  background: #101114;
+  background: #231e1f;
   color: white;
 }
 .bio-head img {
@@ -1059,14 +1091,11 @@ nav details a:nth-of-type(4) {
 .bio-copy {
   padding: 18px 7% 60px;
 }
-.bio-copy a,
-.mail-note a {
+.bio-copy a {
   text-decoration: underline;
   color: var(--blue);
 }
-.mail-note {
-  font-size: 15px;
-}
+
 .pictures .map {
   display: block;
   background: white;
