@@ -10,6 +10,8 @@ with sync_playwright() as pw:
     def go(path):
         assert p.goto('http://127.0.0.1:4182/'+path).ok
         p.evaluate('document.fonts.ready')
+        assert not set('↖↗↘↙').intersection(p.locator('body').inner_text()), path
+        assert p.locator('header').evaluate('e=>getComputedStyle(e).borderRadius')=='0px'
     def shot(name):
         if 'SHOTS' in os.environ: p.screenshot(path=os.environ['SHOTS']+name+'.jpg',quality=92)
     go('')
