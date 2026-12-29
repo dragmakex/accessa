@@ -1013,3 +1013,66 @@ nav details a:nth-of-type(4) {
     transition: none !important;
   }
 }
+.bio-panel[open] {
+  margin: 0 0 0 auto;
+  inset: 0;
+  width: min(100%, 660px);
+  height: 100dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  animation: none;
+  padding: 0;
+  transform: none;
+  background: white;
+}
+.bio-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  z-index: 2;
+  background: white;
+  width: 54px;
+  height: 54px;
+  font-size: 32px;
+  color: #111;
+  cursor: pointer;
+}
+.bio-head {
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  padding: 64px 6% 32px;
+  background: #101114;
+  color: white;
+}
+.bio-head img {
+  width: 36%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.bio-head h2 {
+  font-size: clamp(24px, 6vw, 38px);
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.bio-copy {
+  padding: 18px 7% 60px;
+}
+.bio-copy a,
+.mail-note a {
+  text-decoration: underline;
+  color: var(--blue);
+}
+.mail-note {
+  font-size: 15px;
+}
+.pictures .map {
+  display: block;
+  background: white;
+  padding: 16px;
+}
+.detail address a,
+.biography a:not(.cta) {
+  color: white;
+  text-decoration: underline;
+}

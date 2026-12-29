@@ -53,14 +53,29 @@ with sync_playwright() as pw:
     go('team/')
     assert p.locator('h3').all_text_contents()[-2:]==['Alexander Staikov','Prakash Muniyal']
     for name in p.locator('main h3').all_text_contents():
-        p.get_by_role('link',name=f'View profile: {name}').click()
-        assert p.locator('h1').inner_text()==name
-        assert p.locator('main p').count()>1
-        p.get_by_role('link',name='Back to team').click()
+        trigger=p.get_by_role('button',name=f'View profile: {name}')
+        trigger.click()
+        profile=p.get_by_role('dialog',name=name)
+        profile.wait_for()
+        assert p.url.endswith('/team/') and profile.locator('p').count()>1
+        p.keyboard.press('Escape')
+        profile.wait_for(state='hidden')
+        assert trigger.evaluate('e=>e===document.activeElement')
+    go('approach/')
+    assert p.locator('.detail .portrait').count()==1
+    assert p.locator('.step').count()==4
     assert p.request.get('http://127.0.0.1:4182/references/').status==404
     go('contact/')
     assert not p.locator('form').evaluate('f=>f.checkValidity()')
     assert not p.locator('main img, main address').count()
+    from urllib.parse import urlsplit, parse_qs
+    p.evaluate("document.addEventListener('click',e=>{if(e.target.protocol==='mailto:'){e.preventDefault();window.draft=e.target.href}})")
+    for key,value in dict(title='Q&A + Zürich?',message='Hello #1\nA&B',name='Test',mail='test@example.org').items():
+        p.locator(f'[name="{key}"]').fill(value)
+    p.get_by_role('button',name='Open email draft').click()
+    draft=urlsplit(p.evaluate('window.draft'))
+    assert draft.scheme=='mailto' and draft.path=='info@accessa.ch'
+    assert parse_qs(draft.query)==dict(subject=['Q&A + Zürich?'],body=['Hello #1\r\nA&B\r\n\r\nTest\r\ntest@example.org'])
     go('about-us/')
     assert p.locator('address').is_visible() and p.locator('.map img').evaluate('e=>e.naturalWidth>0')
     for path in ['', 'expertise/', 'about-us/', 'approach/', 'team/', 'contact/', 'privacy-policy/', 'imprint/',*paths]:

@@ -220,3 +220,46 @@ if (rail) {
     { passive: false },
   );
 }
+function enter(element, transform) {
+  if (!element || reduced.matches || !window.Motion) return;
+  Motion.animate(
+    element,
+    { opacity: [0, 1], transform: [transform, "none"] },
+    { duration: 0.65, ease: [0.25, 1, 0.5, 1] },
+  );
+}
+enter(document.querySelector("main"), "translateY(16px)");
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted)
+    enter(document.querySelector("main"), "translateY(16px)");
+});
+for (const trigger of document.querySelectorAll("button.profile")) {
+  trigger.onclick = () => {
+    const panel = trigger.nextElementSibling.content
+      .querySelector("dialog")
+      .cloneNode(true);
+    document.body.append(panel);
+    panel.onclose = () => {
+      panel.remove();
+      trigger.focus({ preventScroll: true });
+    };
+    panel.querySelector(".bio-close").onclick = () => panel.close();
+    panel.onclick = (e) => {
+      if (e.target === panel) panel.close();
+    };
+    panel.showModal();
+    enter(panel, "translateX(60px)");
+  };
+}
+const contact = document.querySelector('form[action^="mailto:"]');
+if (contact)
+  contact.onsubmit = (event) => {
+    event.preventDefault();
+    const data = new FormData(contact);
+    const body = `${data.get("message").replace(/\r?\n/g, "\r\n")}\r\n\r\n${data.get("name")}\r\n${data.get("mail")}`;
+    const link = contact.querySelector(".mail-note a").cloneNode();
+    link.href = `${contact.action}?subject=${encodeURIComponent(data.get("title"))}&body=${encodeURIComponent(body)}`;
+    contact.append(link);
+    link.click();
+    link.remove();
+  };

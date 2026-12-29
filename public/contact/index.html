@@ -9,8 +9,9 @@
       content="Hands-on finance and supply chain expertise for industrial companies in Switzerland, Germany and Austria."
     />
     <meta property="og:image" content="https://accessa.ch/img/slide04.webp" />
-    <link rel="stylesheet" href="/site.css?v=nav6" />
-    <script defer src="/site.js?v=nav6"></script>
+    <link rel="stylesheet" href="/site.css?v=studio8" />
+    <script defer src="/vendor/framer-motion-mini.js"></script>
+    <script defer src="/site.js?v=studio8"></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -46,7 +47,11 @@
     </dialog>
     <main id="content">
       <section class="pad">
-        <form action="https://formspree.io/f/xayravby" method="post">
+        <form
+          action="mailto:info@accessa.ch"
+          method="post"
+          enctype="text/plain"
+        >
           <h1>Contact</h1>
           <label
             >Name<input autocomplete="name" required="" name="name" /></label
@@ -63,7 +68,11 @@
               name="message"
               required=""
             ></textarea></label
-          ><button class="cta">Send message</button>
+          ><button class="cta">Open email draft</button>
+          <p class="mail-note">
+            Review and send the draft in your email app. If it doesn’t open,
+            email <a href="mailto:info@accessa.ch">info@accessa.ch</a>.
+          </p>
         </form>
       </section>
     </main>
