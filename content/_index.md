@@ -1,3 +1,0 @@
-+++
-author = "ACCESSA GmbH"
-+++

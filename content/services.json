@@ -1,0 +1,247 @@
+[
+  {
+    "name": "Business Consulting",
+    "slug": "business-consulting",
+    "tag": "01 / PERFORMANCE",
+    "summary": "Improve financial and operational performance.",
+    "lead": "Practical solutions. Measurable results. Sustainable success.",
+    "focus": "Our objective: to strengthen your competitiveness, improve your profitability and secure the long-term success of your business.",
+    "intro": [
+      "Practical Business & Management Consulting for Industrial SMEs",
+      "We combine industry knowledge, business expertise and practical management experience to develop solutions tailored to your company's specific needs, resources and objectives.",
+      "Working closely with business leaders and management teams, we help address strategic, organisational and operational challenges, improve business performance and successfully manage change and transformation.",
+      "Our approach goes beyond traditional consulting. We not only develop practical recommendations but also actively support their implementation to achieve measurable and sustainable results."
+    ],
+    "label": "Our scope",
+    "heading": "From analysis to practical improvement",
+    "items": [
+      {
+        "title": "Finance & Controlling",
+        "text": "Planning, forecasting, management reporting, profitability, cost and working capital optimisation."
+      },
+      {
+        "title": "Supply Chain Management",
+        "text": "S&OP, production planning, inventory, materials management and customer service improvement."
+      },
+      {
+        "title": "Operational Excellence",
+        "text": "Process standardisation, cross-functional collaboration, governance and performance management."
+      },
+      {
+        "title": "Business Transformation",
+        "text": "Organisational change, ERP improvement, digitalisation and restructuring support."
+      }
+    ],
+    "front": "financial_management",
+    "back": "slide04",
+    "notes": [],
+    "extra": []
+  },
+  {
+    "name": "Project Management",
+    "slug": "project-management",
+    "tag": "02 / DELIVERY",
+    "summary": "Bring structure and accountability to complex initiatives.",
+    "lead": "Professional Project Management. Effective Execution. Structured Delivery.",
+    "focus": "We focus on clear objectives, defined responsibilities, transparent communication and effective project execution, helping our clients deliver projects on time, within budget and with lasting value.",
+    "intro": [
+      "We support in planning, managing and delivering strategic and operational projects. Combining practical management experience with established project management standards and best practices, including those of the Project Management Institute (PMI), we apply a structured, yet flexible approach tailored to each project's objectives, requirements and complexity.",
+      "We support our clients throughout the entire project lifecycle, from project initiation and planning to execution, monitoring, control and completion.",
+      "Our services range from project management advisory and support to dedicated Project Manager assignments and end-to-end project management responsibility."
+    ],
+    "label": "Service delivery models",
+    "heading": "Professional project leadership, scaled to your needs",
+    "items": [
+      {
+        "title": "Advisory & Support",
+        "text": "Project reviews, methodology, risk assessments and coaching for existing project teams."
+      },
+      {
+        "title": "Project Manager as a Service",
+        "text": "An experienced project manager embedded in your organisation to lead day-to-day delivery."
+      },
+      {
+        "title": "Full Project Management",
+        "text": "End-to-end planning, coordination, governance, reporting and delivery management."
+      }
+    ],
+    "front": "slide01",
+    "back": "supply_chain_management",
+    "notes": [
+      "Structured governance • Flexible predictive, agile or hybrid delivery • Transparent reporting"
+    ],
+    "extra": []
+  },
+  {
+    "name": "Interim Management",
+    "slug": "interim-management",
+    "tag": "03 / LEADERSHIP",
+    "summary": "Provide experienced leadership when it matters most.",
+    "lead": "Experienced Leadership. Immediate Impact. Sustainable Results.",
+    "focus": "Our focus is on maintaining business continuity, strengthening operational performance and delivering lasting improvements, while ensuring a structured transition and effective handover of responsibilities.",
+    "intro": [
+      "We provide medium-sized industrial companies with experienced, hands-on management support during periods of change, transition or operational challenge.",
+      "Taking on temporary leadership and management roles, we assume direct responsibility for business operations, performance improvement and transformation initiatives, ensuring continuity and stability while driving progress.",
+      "Combining extensive management experience with a practical, entrepreneurial approach, we provide flexible interim management solutions tailored to each company's specific needs, priorities and circumstances."
+    ],
+    "label": "Services & deliverables",
+    "heading": "Temporary leadership and operational responsibility when it matters most.",
+    "items": [
+      {
+        "title": "Interim Functional Leadership",
+        "text": "Temporary leadership in Finance or Supply Chain, with direct operational accountability, team management and performance reporting."
+      },
+      {
+        "title": "Business Continuity",
+        "text": "Stabilised operations, clear responsibilities and a structured leadership transition."
+      },
+      {
+        "title": "Operational Performance",
+        "text": "Performance assessment and improvement priorities implemented through measurable KPIs."
+      },
+      {
+        "title": "Transformation & Change",
+        "text": "Taking the lead on change initiatives, aligning stakeholders and executing agreed actions."
+      },
+      {
+        "title": "Turnaround & Restructuring",
+        "text": "Stabilisation planning, recovery measures, execution oversight and progress reporting."
+      }
+    ],
+    "front": "schwyz",
+    "back": "schweiz",
+    "notes": [
+      "We support industrial SMEs through leadership transitions, operational challenges and transformation, with clear accountability and a structured handover.",
+      "Typical deliverables: Transition plan • Operational priorities • Performance reporting • Improvement actions • Structured handover"
+    ],
+    "extra": [
+      {
+        "title": "Our Delivery Process",
+        "items": [
+          {
+            "title": "Assess & Align",
+            "text": "Clarify business priorities, scope, expectations and decision-making authority."
+          },
+          {
+            "title": "02",
+            "text": "Lead & Stabilise"
+          },
+          {
+            "title": "Assume management responsibility, establish priorities and maintain continuity.",
+            "text": "03"
+          },
+          {
+            "title": "Improve & Deliver",
+            "text": "Implement agreed actions, lead teams and monitor performance."
+          }
+        ]
+      },
+      {
+        "title": "Delivery Approaches",
+        "items": [
+          {
+            "title": "Senior expertise",
+            "text": "Experienced managers with relevant functional and leadership experience."
+          },
+          {
+            "title": "Hands-on responsibility",
+            "text": "Direct ownership of agreed priorities, teams and operational outcomes."
+          },
+          {
+            "title": "Flexible engagement",
+            "text": "Short-term leadership cover or longer-term transformation assignments."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Professional Coaching",
+    "slug": "professional-coaching",
+    "tag": "04 / PEOPLE",
+    "summary": "Develop people, leadership and team effectiveness.",
+    "lead": "Developing People. Strengthening Leadership. Enabling Change.",
+    "focus": "Our focus: turning personal development into meaningful workplace improvements.",
+    "intro": [
+      "We support individuals, leaders and teams in addressing professional challenges, developing their capabilities and improving workplace effectiveness.",
+      "Through a structured, individualised coaching approach, we foster self-awareness, encourage new perspectives and support practical action.",
+      "Our services include individual, leadership, team and transition coaching, tailored to specific professional and organisational needs.",
+      "We help individuals and teams turn insights into action, strengthen effective behaviours and achieve sustainable professional growth."
+    ],
+    "label": "Change to improve",
+    "heading": "Supporting the people who make change happen",
+    "items": [
+      {
+        "title": "Individual & Leadership Coaching",
+        "text": "Strengthen self-awareness, decision-making, confidence and leadership effectiveness."
+      },
+      {
+        "title": "Team Coaching",
+        "text": "Improve communication, collaboration, accountability and constructive conflict management."
+      },
+      {
+        "title": "Transition Coaching",
+        "text": "Support professionals taking on new responsibilities or navigating organisational change."
+      },
+      {
+        "title": "Practical Development",
+        "text": "Translate reflection and feedback into action plans, new habits and sustained improvements."
+      }
+    ],
+    "front": "slide03",
+    "back": "slide02",
+    "notes": [],
+    "extra": [
+      {
+        "title": "For individuals",
+        "items": [
+          {
+            "title": "",
+            "text": "Greater self-awareness and confidence"
+          },
+          {
+            "title": "",
+            "text": "Stronger leadership and decision-making"
+          },
+          {
+            "title": "",
+            "text": "Clearer professional goals and priorities"
+          },
+          {
+            "title": "",
+            "text": "Greater ownership and accountability"
+          },
+          {
+            "title": "",
+            "text": "Improved effectiveness in daily work"
+          }
+        ]
+      },
+      {
+        "title": "For teams and organisations",
+        "items": [
+          {
+            "title": "",
+            "text": "Stronger collaboration and trust"
+          },
+          {
+            "title": "",
+            "text": "More effective communication"
+          },
+          {
+            "title": "",
+            "text": "Constructive conflict resolution"
+          },
+          {
+            "title": "",
+            "text": "Greater engagement and accountability"
+          },
+          {
+            "title": "",
+            "text": "Stronger leadership and team effectiveness"
+          }
+        ]
+      }
+    ]
+  }
+]
