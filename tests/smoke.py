@@ -19,6 +19,8 @@ with sync_playwright() as pw:
     assert not p.locator('.controls,.track').count()
     p.wait_for_timeout(900)
     shot('accessa')
+    for selector in ['footer', '.stack']:
+        assert p.locator(selector).evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(31, 41, 55)'
     for line in ['Beyond Advice.', 'Your Partner in','Side by Side.']:
         p.keyboard.press("ArrowRight")
         p.wait_for_timeout(120)

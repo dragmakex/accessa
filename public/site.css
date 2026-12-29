@@ -18,7 +18,8 @@ html {
   --ease: cubic-bezier(0.25, 1, 0.5, 1);
   --blue: #3264ab;
   --mark-blue: #3478b9;
-  --ink: #231e1f;
+  --ink: #1f2937;
+  --slate: #374151;
   --edge: max(6.7vw, (100vw - 1360px)/2);
   scroll-behavior: smooth;
   scroll-padding-top: 104px;
@@ -190,8 +191,8 @@ a[aria-current] {
   content: "";
   z-index: -1;
   background:
-    linear-gradient(0deg, #231e1fb8, transparent 83%),
-    linear-gradient(90deg, #231e1f70, transparent 90%);
+    linear-gradient(0deg, #1f2937b8, transparent 83%),
+    linear-gradient(90deg, #1f293770, transparent 90%);
 }
 .hero h1 {
   font-size: clamp(40px, 4.2vw, 76px);
@@ -271,7 +272,7 @@ ul {
 .scope li,
 .step {
   padding: 18px 0;
-  border-top: 1px solid #231e1f33;
+  border-top: 1px solid #e5e7eb;
   gap: 24px;
 }
 .scope h3,
@@ -347,7 +348,7 @@ input,
 textarea {
   display: block;
   width: 100%;
-  border: 1px solid #231e1f55;
+  border: 1px solid #9ca3af;
   padding: 14px;
   margin-top: 6px;
   color: inherit;
@@ -483,7 +484,7 @@ header {
   inset: clamp(12px, 2vw, 32px) var(--edge) auto;
   z-index: 5;
   height: clamp(50px, 5vw, 66px);
-  color: #231e1f;
+  color: var(--ink);
   pointer-events: none;
 }
 header::before {
@@ -493,7 +494,7 @@ header::before {
   z-index: -1;
   background: #fffffff5;
   backdrop-filter: blur(20px);
-  box-shadow: 0 2px 14px #0001;
+  box-shadow: 0 2px 14px #1f293711;
 }
 header::before,
 .brand,
@@ -512,7 +513,7 @@ header.compact:not(:has(.brand:focus-visible)) .brand {
 }
 header.compact:not(:has(.brand:focus-visible)) .menu {
   transform: translateX(calc(-1 * var(--edge)));
-  box-shadow: 0 2px 14px #0001;
+  box-shadow: 0 2px 14px #1f293711;
 }
 .menu,
 .close {
@@ -550,7 +551,7 @@ dialog {
   max-height: none;
   width: min(440px, 93vw);
   height: 100dvh;
-  color: #231e1f;
+  color: var(--ink);
 }
 dialog[open] {
   animation: slide 1s cubic-bezier(0.25, 1, 0.5, 1);
@@ -561,7 +562,7 @@ dialog[open] {
   }
 }
 dialog::backdrop {
-  background: #00000059;
+  background: #1f293759;
   backdrop-filter: blur(5px);
 }
 nav {
@@ -633,7 +634,7 @@ summary::-webkit-details-marker {
   display: none;
 }
 footer {
-  background: #000;
+  background: var(--ink);
   color: white;
   padding: 55px var(--edge) 32px;
 }
@@ -650,7 +651,7 @@ footer {
 .groups a {
   display: flex;
   font-size: 15px;
-  color: #ffffffdd;
+  color: #e5e7eb;
 }
 footer a:hover {
   color: white;
@@ -672,7 +673,7 @@ footer a:hover {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: #000;
+  background: var(--ink);
   color: white;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -702,7 +703,7 @@ footer a:hover {
       #3478b966 91px,
       transparent 92px 192px
     ),
-    linear-gradient(90deg, #000000db, transparent);
+    linear-gradient(90deg, #1f2937db, transparent);
 }
 .portrait {
   aspect-ratio: 1;
@@ -772,7 +773,7 @@ footer a:hover {
         #3478b988 66px,
         transparent 67px 116px
       ),
-      linear-gradient(transparent, #000000ed 52%);
+      linear-gradient(transparent, #1f2937ed 52%);
   }
   .pictures .moving {
     height: 100vw;
@@ -797,7 +798,7 @@ dialog.closing {
 }
 .stack {
   color: white;
-  background: #000;
+  background: var(--ink);
   padding: clamp(98px, 9vw, 150px) var(--edge) 60px;
 }
 .stack h2 {
@@ -820,7 +821,7 @@ dialog.closing {
   min-width: 0;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  background: #231e1f;
+  background: var(--slate);
   outline-offset: -4px;
   overflow: hidden;
 }
@@ -847,7 +848,7 @@ dialog.closing {
 }
 .rail p {
   font-size: clamp(16px, 1.3vw, 20px);
-  color: #ffffffdd;
+  color: #e5e7eb;
   margin: 0;
 }
 .stack .textlink {
@@ -960,7 +961,7 @@ nav summary {
   list-style: none;
 }
 nav details a {
-  color: #231e1f;
+  color: var(--ink);
   font-weight: 500;
   min-height: 48px;
 }
@@ -1068,7 +1069,7 @@ nav details a:nth-of-type(4) {
   width: 54px;
   height: 54px;
   font-size: 32px;
-  color: #231e1f;
+  color: var(--ink);
   cursor: pointer;
 }
 .bio-head {
@@ -1076,7 +1077,7 @@ nav details a:nth-of-type(4) {
   align-items: center;
   gap: 4%;
   padding: 64px 6% 32px;
-  background: #231e1f;
+  background: var(--slate);
   color: white;
 }
 .bio-head img {
