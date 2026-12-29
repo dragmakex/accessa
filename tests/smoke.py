@@ -50,14 +50,16 @@ with sync_playwright() as pw:
         assert not p.get_by_role('link',name='Back to services').count()
         go('#services')
     go('expertise/')
-    assert p.locator('.detail .portrait').evaluate('e=>e.naturalWidth>0')
+    assert not p.locator('main > :first-child img').count()
+    assert p.locator('.title-band h1').is_visible()
     p.locator('.detail a[href^="#"]').click()
     panels=p.locator('#areas').get_by_role('region')
     assert panels.count()==2
     for el in panels.all():
         assert el.evaluate('(e)=>{e.scrollTop=100;return e.scrollTop>0}')
     go('team/')
-    assert p.locator('.detail .portrait').evaluate('e=>e.naturalWidth>0')
+    assert not p.locator('main > :first-child img').count()
+    assert p.locator('.title-band h1').is_visible()
     p.locator('.detail a[href^="#"]').click()
     assert p.locator('h3').all_text_contents()[-2:]==['Alexander Staikov','Prakash Muniyal']
     for name in p.locator('main h3').all_text_contents():
