@@ -38,6 +38,7 @@ with sync_playwright() as pw:
         p.locator('a[href="#scope"]').click()
         assert p.url.endswith('#scope')
         assert not p.locator('a[href="#overview"]').count()
+        assert p.locator('#scope ul li').first.evaluate("e=>getComputedStyle(e).listStyleType==='square' && getComputedStyle(e,'::marker').color===getComputedStyle(document.querySelector('#scope h2')).color")
         if 'interim-management' in path:
             assert p.locator('#scope ol li h3').all_text_contents()==['Assess & Align','Lead & Stabilise','Improve & Deliver','Handover & Sustain']
         top=p.get_by_role('link',name='Back to top')
