@@ -149,7 +149,7 @@ if (rail) {
       rail.matches(":focus-within,:active")
     )
       return;
-    timer = setTimeout(rotate, 5000);
+    timer = setTimeout(rotate, 3000);
   }
   function rotate() {
     if (drawer.open || rail.matches(":focus-within,:active")) return;
