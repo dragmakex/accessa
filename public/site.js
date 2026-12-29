@@ -137,10 +137,57 @@ if ("IntersectionObserver" in window) {
 }
 const rail = document.querySelector(".rail");
 if (rail) {
-  const cards = [...rail.children];
+  let visible = false;
+  let timer;
+  function schedule() {
+    clearTimeout(timer);
+    if (
+      !visible ||
+      reduced.matches ||
+      document.hidden ||
+      drawer.open ||
+      rail.matches(":focus-within,:active")
+    )
+      return;
+    timer = setTimeout(rotate, 5000);
+  }
+  function rotate() {
+    if (drawer.open || rail.matches(":focus-within,:active")) return;
+    // Recycle only cards that are entirely offscreen. Keep the same visible pixels.
+    const stride = rail.children[1].offsetLeft;
+    if (rail.scrollLeft >= 2 * stride - 2) {
+      const left = rail.scrollLeft - stride;
+      rail.append(rail.firstElementChild);
+      rail.scrollTo({ left, behavior: "instant" });
+    }
+    advance(1);
+    schedule();
+  }
+  new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.intersectionRatio >= 0.4;
+      schedule();
+    },
+    { threshold: 0.4 },
+  ).observe(rail);
+  for (const event of [
+    "scroll",
+    "focusin",
+    "pointerup",
+    "pointercancel",
+    "pointermove",
+  ])
+    rail.addEventListener(event, schedule, { passive: true });
+  rail.addEventListener("focusout", () => queueMicrotask(schedule));
+  rail.addEventListener("pointerdown", () => clearTimeout(timer));
+  document.addEventListener("visibilitychange", schedule);
+  reduced.addEventListener("change", schedule);
+  drawer.addEventListener("toggle", schedule);
   function advance(direction) {
     const end = rail.scrollWidth - rail.clientWidth;
-    const positions = cards.map((card) => Math.min(end, card.offsetLeft));
+    const positions = [...rail.children].map((card) =>
+      Math.min(end, card.offsetLeft),
+    );
     const target =
       direction > 0
         ? positions.find((x) => x > rail.scrollLeft + 2)
