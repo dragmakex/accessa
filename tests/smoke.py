@@ -16,27 +16,30 @@ with sync_playwright() as pw:
     def shot(name):
         if 'SHOTS' in os.environ: p.screenshot(path=os.environ['SHOTS']+name+'.jpg',quality=92)
     go('')
-    p.get_by_label('Pause slideshow').wait_for()
+    assert not p.locator('.controls,.track').count()
     p.wait_for_timeout(900)
     shot('accessa')
     for line in ['Beyond Advice.', 'Your Partner in','Side by Side.']:
-        p.get_by_label('Next slide').click()
+        p.keyboard.press("ArrowRight")
+        p.wait_for_timeout(120)
         assert line in p.locator('h1').inner_text()
     p.emulate_media(reduced_motion='reduce')
     p.get_by_text('Explore our services').click()
     assert p.url.endswith('#services')
-    go('services/')
+    assert not p.locator('a[href="/services/"],footer a[href^="/services/"]').count()
+    assert p.locator('dialog a[href^="/services/"]').count()==4
     shot('portfolio')
-    links=p.locator('main a[href^="/services/"]')
+    links=p.locator('.rail a')
     assert links.count()==4
     paths=[link.get_attribute('href')[1:] for link in links.all()]
     for path in paths:
-        go(path)
+        p.locator(f'.rail a[href="/{path}"]').click()
+        p.wait_for_url('**/'+path)
         p.locator('a[href="#scope"]').click()
         assert p.url.endswith('#scope')
         p.get_by_text('Back to overview').click()
-        p.get_by_text('Back to services').click()
-        p.wait_for_url('**/services/')
+        p.locator('.detail .back').click()
+        p.wait_for_function("location.pathname==='/' && location.hash==='#services'")
     go('expertise/')
     assert p.get_by_role('region').count()==2
     for el in p.get_by_role('region').all():
@@ -50,20 +53,22 @@ with sync_playwright() as pw:
     assert not p.locator('main img, main address').count()
     go('about-us/')
     assert p.locator('address').is_visible() and p.locator('.map img').evaluate('e=>e.naturalWidth>0')
-    for path in ['', 'services/', 'expertise/', 'about-us/', 'approach/', 'team/', 'contact/', 'references/', 'privacy-policy/', 'imprint/',*paths]:
+    for path in ['', 'expertise/', 'about-us/', 'approach/', 'team/', 'contact/', 'references/', 'privacy-policy/', 'imprint/',*paths]:
         go(path)
         for w in [320,360,390,414,768,1024,1440]:
             p.set_viewport_size({'width':w,'height':844})
-            if w==390 and not path:
-                shot('accessa-mobile')
-                p.get_by_role('button',name='Open menu').click()
+            if w==390:
+                p.get_by_role('button', name='Open menu').click()
                 p.locator('dialog nav').wait_for()
+                if path not in ['privacy-policy/', 'imprint/']:
+                    assert p.locator('dialog nav a[aria-current="page"]').count()==1
                 p.locator('dialog summary').first.click()
                 assert p.locator('dialog details a').first.is_visible()
                 p.keyboard.press('Escape')
                 assert not p.locator('dialog').is_visible()
-                p.locator('footer summary').first.click()
-                assert p.locator('footer details a').first.is_visible()
+                if path in ['', 'about-us/', 'approach/']:
+                    p.locator('footer summary').first.click()
+                    assert p.locator('footer details a').first.is_visible()
             diff=p.evaluate('document.documentElement.scrollWidth-innerWidth')
             if diff>0: errors.append((path,w,diff))
     print('Browser errors or overflow:',errors[:20]);assert not errors

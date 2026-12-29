@@ -104,20 +104,10 @@ img {
 header,
 .brand,
 .cta,
-.controls,
-.count,
 .step,
-.rows a > div,
 .logos {
   display: flex;
   align-items: center;
-}
-.frost {
-  backdrop-filter: blur(25px) saturate(155%);
-  border: 1px solid #ffffff85;
-  box-shadow:
-    inset 0 1px 2px #ffffff94,
-    0 10px 35px #0f254815;
 }
 
 nav a,
@@ -228,50 +218,11 @@ small {
   letter-spacing: 0.13em;
 }
 
-.frost {
-  background: #071d373d;
-  color: white;
-}
-.frost:hover {
-  background: white;
-  color: var(--ink);
-}
-.controls {
-  margin-top: 9svh;
-  gap: 10px;
-}
-.controls button {
-  width: 48px;
-  height: 48px;
-  font-size: 21px;
-}
-.controls button:first-of-type {
-  font-size: 15px;
-}
-.count {
-  margin-right: auto;
-  gap: 15px;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-}
-.track {
-  width: 145px;
-  background: #ffffff55;
-  height: 3px;
-}
-.track i {
-  display: block;
-  background: white;
-  width: 33.333%;
-  height: 100%;
-  transition: transform 0.65s;
-}
 .pad {
   padding: clamp(130px, 11vw, 190px) var(--edge) 7vw;
 }
 .split,
 .grid,
-.rows a,
 .team {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -281,47 +232,7 @@ small {
 .split p {
   font-size: clamp(18px, 1.55vw, 24px);
 }
-.portfolio {
-  background:
-    linear-gradient(100deg, #071d3fe0, #071d3f65),
-    url(/img/slide01.webp) center/cover;
-  color: white;
-}
-.rows {
-  margin: 36px 0 18px;
-}
-.rows a {
-  gap: 1px;
-  margin-bottom: 12px;
-  align-items: stretch;
-  color: var(--ink);
-  font-size: 15px;
-}
-.rows a > div {
-  background: white;
-  padding: 22px 2vw;
-  gap: 24px;
-}
-.rows a > div + div {
-  background: #f3f6fa;
-  justify-content: space-between;
-}
-.rows strong {
-  display: block;
-  margin-bottom: 5px;
-}
-.rows span {
-  font-size: 26px;
-  color: var(--blue);
-}
-.rows a:hover {
-  transform: translateX(5px);
-  color: var(--blue);
-}
-.portfolio .textlink:hover {
-  color: white;
-  text-decoration: underline;
-}
+
 .detail p,
 .pane p {
   font-size: 17px;
@@ -483,9 +394,7 @@ textarea {
   .scope {
     padding-top: 40px;
   }
-  .rows a > div {
-    gap: 12px;
-  }
+
   .pane {
     padding: 6vw;
   }
@@ -503,32 +412,11 @@ textarea {
     font-size: clamp(32px, 9.3vw, 60px);
   }
 
-  .track {
-    width: 15vw;
-  }
-  .count {
-    gap: 6px;
-  }
-  .controls {
-    gap: 6px;
-  }
-  .controls button {
-    width: 44px;
-    height: 44px;
-  }
-  .rows a,
   .team {
     grid-template-columns: 100%;
     gap: 0;
   }
-  .rows a > div {
-    padding: 20px;
-  }
-  .rows a > div + div {
-  }
-  .rows a {
-    margin-bottom: 24px;
-  }
+
   .team {
     row-gap: 36px;
   }
@@ -561,30 +449,6 @@ textarea {
   }
 }
 @media (min-width: 981px) {
-  .portfolio {
-    padding-block: 120px 54px;
-  }
-  .portfolio h1 {
-    font-size: clamp(42px, 4vw, 68px);
-  }
-
-  .rows {
-    display: grid;
-    grid-auto-rows: 1fr;
-    gap: 10px;
-    margin: 24px 0 12px;
-  }
-  .rows a {
-    margin: 0;
-    line-height: 1.4;
-    grid-template-columns: 39fr 61fr;
-  }
-  .rows a > div {
-    padding: 16px 1.65vw;
-  }
-  .rows a > div + div {
-    background: #f3f6fa;
-  }
 }
 nav a[aria-current] {
   box-shadow: inset 0 -2px var(--blue);
@@ -607,9 +471,7 @@ nav a:hover,
 .contact:hover {
   box-shadow: inset 0 -3px #ffffff55;
 }
-.rows a:hover {
-  box-shadow: -4px 0 var(--blue);
-}
+
 .map,
 .textlink {
   font-weight: 700;
@@ -628,9 +490,6 @@ nav a:hover,
   .hero h1 {
     font-size: clamp(27px, 4vw, 36px);
   }
-  .controls {
-    margin-top: 16px;
-  }
 
   .hero .cta {
     min-height: 44px;
@@ -638,9 +497,6 @@ nav a:hover,
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .frost {
-    background: var(--ink);
-  }
 }
 header {
   position: fixed;
@@ -691,7 +547,7 @@ dialog {
   color: #141619;
 }
 dialog[open] {
-  animation: slide 0.38s cubic-bezier(0.2, 0.7, 0.25, 1);
+  animation: slide 1s cubic-bezier(0.25, 1, 0.5, 1);
 }
 @keyframes slide {
   from {
@@ -740,7 +596,7 @@ footer {
 }
 .groups {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 3vw;
 }
 .groups summary {
@@ -883,5 +739,82 @@ footer a:hover {
 @media (prefers-reduced-transparency: reduce) {
   header {
     background: white;
+  }
+}
+.hero {
+  padding-bottom: 10svh;
+}
+dialog.closing {
+  animation: away 0.42s cubic-bezier(0.6, 0, 0.8, 0.3) forwards;
+}
+@keyframes away {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.stack {
+  color: white;
+  background: #090a0b;
+  padding: clamp(98px, 9vw, 150px) var(--edge) 60px;
+}
+.stack h2 {
+  margin-bottom: clamp(26px, 3vw, 48px);
+}
+.rail {
+  display: flex;
+  gap: clamp(12px, 2vw, 32px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  position: relative;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail a {
+  flex: 0 0 84%;
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: #191c20;
+  outline-offset: -4px;
+  overflow: hidden;
+}
+.rail img {
+  width: 100%;
+  height: clamp(210px, 30vw, 410px);
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+.rail a:hover img {
+  transform: scale(1.035);
+}
+.rail a div {
+  padding: clamp(16px, 2.4vw, 36px);
+  position: relative;
+  background: inherit;
+}
+.rail h3 {
+  font-size: clamp(21px, 2.6vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+.rail p {
+  font-size: clamp(16px, 1.3vw, 20px);
+  color: #d3d9e3;
+  margin: 0;
+}
+.stack .textlink {
+  display: inline-block;
+  margin-top: 32px;
+  color: white;
+  border-bottom: 2px solid #919aff;
+}
+@media (min-width: 760px) {
+  .rail a {
+    flex-basis: 56%;
   }
 }

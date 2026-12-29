@@ -5,16 +5,29 @@ menu.onclick = () => {
   drawer.showModal();
   menu.setAttribute("aria-expanded", "true");
 };
-drawer.querySelector(".close").onclick = () => drawer.close();
+function dismiss() {
+  if (reduced.matches) return drawer.close();
+  drawer.classList.add("closing");
+}
+drawer.addEventListener("animationend", (e) => {
+  if (e.animationName === "away") drawer.close();
+});
+drawer.oncancel = (e) => {
+  e.preventDefault();
+  dismiss();
+};
+drawer.querySelector(".close").onclick = dismiss;
 drawer.onclick = (e) => {
-  if (e.clientX > drawer.getBoundingClientRect().right) drawer.close();
+  if (e.clientX > drawer.getBoundingClientRect().right) dismiss();
 };
 drawer.onclose = () => {
+  drawer.classList.remove("closing");
   menu.setAttribute("aria-expanded", "false");
   menu.focus({ preventScroll: true });
 };
+const current = location.pathname;
 for (const link of drawer.querySelectorAll("a"))
-  if (link.pathname === location.pathname)
+  if (new URL(link.href).pathname === current)
     link.setAttribute("aria-current", "page");
 const desktop = matchMedia("(min-width:981px)");
 function footerLayout() {
@@ -35,25 +48,9 @@ function carousel(hero) {
     ["Your Partner in", "Progress and Performance."],
   ];
   const heading = hero.querySelector("h1");
-  const [toggle, prev, next] = hero.querySelectorAll("button");
   let index = 0,
     timer,
     start;
-  function play(on) {
-    clearInterval(timer);
-    timer = null;
-    if (on)
-      timer = setInterval(() => {
-        if (!document.hidden && hero.getBoundingClientRect().bottom > 0)
-          show(index + 1);
-      }, 8500);
-    toggle.textContent = on ? "Ⅱ" : "▶";
-    toggle.setAttribute(
-      "aria-label",
-      on ? "Pause slideshow" : "Play slideshow",
-    );
-    heading.setAttribute("aria-live", on ? "off" : "polite");
-  }
   function show(n) {
     slides[index].classList.remove("current");
     index = (n + slides.length) % slides.length;
@@ -62,24 +59,35 @@ function carousel(hero) {
     const span = document.createElement("span");
     span.append(line, document.createElement("br"), end);
     heading.replaceChildren(span);
-    hero.querySelector(".count span").textContent = String(index + 1).padStart(
-      2,
-      "0",
-    );
-    hero.querySelector(".track i").style.transform =
-      `translateX(${100 * index}%)`;
+  }
+  function play(on) {
+    clearInterval(timer);
+    timer = null;
+    if (on && !reduced.matches)
+      timer = setInterval(() => {
+        if (
+          !document.hidden &&
+          !drawer.open &&
+          hero.getBoundingClientRect().bottom > 0
+        )
+          show(index + 1);
+      }, 8500);
+    heading.setAttribute("aria-live", on ? "off" : "polite");
   }
   function step(direction) {
-    play(false);
     show(index + direction);
+    play(!reduced.matches);
   }
-  toggle.onclick = () => play(!timer);
-  prev.onclick = () => step(-1);
-  next.onclick = () => step(1);
-  hero.onkeydown = (e) => {
+  document.addEventListener("keydown", (e) => {
+    if (
+      drawer.open ||
+      e.defaultPrevented ||
+      hero.getBoundingClientRect().bottom <= 0
+    )
+      return;
     if (e.key === "ArrowRight") step(1);
     if (e.key === "ArrowLeft") step(-1);
-  };
+  });
   hero.ontouchstart = (e) => {
     start = e.touches[0];
   };
@@ -113,7 +121,45 @@ if ("IntersectionObserver" in window) {
   });
   document
     .querySelectorAll(
-      "main h2,main .pad h1,.rows a,.team article,.area,.step,.scope li,.map,form label,footer",
+      "main h2,main .stack h2,.rail a,.team article,.area,.step,.scope li,.map,form label,footer",
     )
     .forEach((el) => reveal.observe(el));
+}
+const rail = document.querySelector(".rail");
+if (rail) {
+  const cards = [...rail.children];
+  function advance(direction) {
+    const end = rail.scrollWidth - rail.clientWidth;
+    const positions = cards.map((card) => Math.min(end, card.offsetLeft));
+    const target =
+      direction > 0
+        ? positions.find((x) => x > rail.scrollLeft + 2)
+        : positions.findLast((x) => x < rail.scrollLeft - 2);
+    if (target === undefined) return false;
+    rail.scrollTo({
+      left: target,
+      behavior: reduced.matches ? "instant" : "smooth",
+    });
+    return true;
+  }
+  rail.onkeydown = (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    advance(e.key === "ArrowRight" ? 1 : -1);
+  };
+  let lastWheel = -Infinity;
+  rail.addEventListener(
+    "wheel",
+    (e) => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.deltaY)
+        return;
+      const now = performance.now();
+      const inertia = now - lastWheel < 190;
+      if (inertia || advance(Math.sign(e.deltaY))) {
+        lastWheel = now;
+        e.preventDefault();
+      }
+    },
+    { passive: false },
+  );
 }
