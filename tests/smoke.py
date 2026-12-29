@@ -67,6 +67,7 @@ with sync_playwright() as pw:
     assert p.locator('.step').count()==4
     assert p.request.get('http://127.0.0.1:4182/references/').status==404
     go('contact/')
+    assert p.locator('form button').evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(50, 100, 171)'
     assert not p.locator('form').evaluate('f=>f.checkValidity()')
     assert not p.locator('main img, main address').count()
     from urllib.parse import urlsplit, parse_qs

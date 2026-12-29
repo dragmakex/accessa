@@ -16,7 +16,8 @@
 }
 html {
   --ease: cubic-bezier(0.25, 1, 0.5, 1);
-  --blue: #3333cc;
+  --blue: #3264ab;
+  --mark-blue: #3478b9;
   --ink: #231e1f;
   --edge: max(6.7vw, (100vw - 1360px)/2);
   scroll-behavior: smooth;
@@ -84,7 +85,7 @@ address a,
   color: var(--blue);
 }
 :focus-visible {
-  outline: 3px solid #316fb3;
+  outline: 3px solid var(--mark-blue);
   outline-offset: 3px;
 }
 img {
@@ -148,7 +149,7 @@ a[aria-current] {
   margin-top: 22px;
 }
 .cta:hover {
-  background: #152c47;
+  background: var(--ink);
   color: white;
   transform: translateY(-2px);
 }
@@ -189,8 +190,8 @@ a[aria-current] {
   content: "";
   z-index: -1;
   background:
-    linear-gradient(0deg, #152c47b8, transparent 83%),
-    linear-gradient(90deg, #152c4770, transparent 90%);
+    linear-gradient(0deg, #231e1fb8, transparent 83%),
+    linear-gradient(90deg, #231e1f70, transparent 90%);
 }
 .hero h1 {
   font-size: clamp(40px, 4.2vw, 76px);
@@ -285,7 +286,7 @@ ul {
   margin-top: 3rem;
 }
 .area {
-  background: #316fb30a;
+  background: #3478b90a;
   overflow: hidden;
 }
 .area img {
@@ -300,7 +301,7 @@ ul {
   padding: 0 3% 0 1%;
   height: 35svh;
   overflow: auto;
-  scrollbar-color: #316fb3 #316fb310;
+  scrollbar-color: var(--mark-blue) #3478b910;
 }
 .scroll li {
   margin: 12px 0;
@@ -698,7 +699,7 @@ footer a:hover {
     repeating-linear-gradient(
       123deg,
       transparent 0 90px,
-      #316fb366 91px,
+      #3478b966 91px,
       transparent 92px 192px
     ),
     linear-gradient(90deg, #000000db, transparent);
@@ -768,7 +769,7 @@ footer a:hover {
       repeating-linear-gradient(
         123deg,
         transparent 0 65px,
-        #316fb388 66px,
+        #3478b988 66px,
         transparent 67px 116px
       ),
       linear-gradient(transparent, #000000ed 52%);
@@ -874,7 +875,7 @@ dialog.closing {
   height: 46px;
   margin-top: 12px;
   color: var(--blue);
-  background: #316fb310;
+  background: #3478b910;
 }
 .profile:hover,
 .profile:focus-visible {
