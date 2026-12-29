@@ -10,6 +10,7 @@ with sync_playwright() as pw:
     def go(path):
         assert p.goto('http://127.0.0.1:4182/'+path).ok
         p.evaluate('document.fonts.ready')
+        assert not p.locator('.kicker').count()
         assert not set('↖↗↘↙').intersection(p.locator('body').inner_text()), path
         assert p.locator('header').evaluate('e=>getComputedStyle(e).borderRadius')=='0px'
     def shot(name):
@@ -42,7 +43,7 @@ with sync_playwright() as pw:
         assert el.evaluate('(e)=>{e.scrollTop=100;return e.scrollTop>0}')
     go('team/')
     assert p.locator('h3').all_text_contents()[-2:]==['Alexander Staikov','Prakash Muniyal']
-    p.locator('summary').nth(2).click()
+    p.locator('main summary').nth(2).click()
     assert p.get_by_text('Visit LinkedIn').last.is_visible()
     go('contact/')
     assert not p.locator('form').evaluate('f=>f.checkValidity()')
@@ -55,9 +56,14 @@ with sync_playwright() as pw:
             p.set_viewport_size({'width':w,'height':844})
             if w==390 and not path:
                 shot('accessa-mobile')
-                p.get_by_text('Menu ☰').click()
-                p.locator('nav').wait_for()
+                p.get_by_role('button',name='Open menu').click()
+                p.locator('dialog nav').wait_for()
+                p.locator('dialog summary').first.click()
+                assert p.locator('dialog details a').first.is_visible()
                 p.keyboard.press('Escape')
+                assert not p.locator('dialog').is_visible()
+                p.locator('footer summary').first.click()
+                assert p.locator('footer details a').first.is_visible()
             diff=p.evaluate('document.documentElement.scrollWidth-innerWidth')
             if diff>0: errors.append((path,w,diff))
     print('Browser errors or overflow:',errors[:20]);assert not errors

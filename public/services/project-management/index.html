@@ -9,29 +9,54 @@
       content="Bring structure and accountability to complex initiatives."
     />
     <meta property="og:image" content="https://accessa.ch/img/slide04.webp" />
-    <link rel="stylesheet" href="/site.css" />
-    <script defer src="/site.js"></script>
+    <link rel="stylesheet" href="/site.css?v=drawer1" />
+    <script defer src="/site.js?v=drawer1"></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
     <header>
-      <a class="brand" href="/"><img alt="" src="/img/mark.png" />ACCESSA</a
-      ><button class="menu" aria-expanded="false" aria-controls="nav">
-        Menu ☰
-      </button>
-      <nav id="nav" data-open="false">
-        <a href="/services/" aria-current="page">Services</a
-        ><a href="/expertise/">Areas of Expertise</a
-        ><a href="/approach/">Our Approach</a><a href="/about-us/">About Us</a
-        ><a href="/team/">Team</a>
-      </nav>
-      <a class="contact" href="/contact/">Contact</a>
+      <button
+        class="menu"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="drawer"
+      >
+        <span></span></button
+      ><a class="brand" href="/"><img alt="" src="/img/mark.png" />ACCESSA</a>
     </header>
+    <dialog id="drawer" aria-label="Main menu">
+      <button class="close" aria-label="Close menu" autofocus>×</button>
+      <nav>
+        <a href="/">Home</a>
+        <details>
+          <summary>Services</summary>
+          <a href="/services/">All services</a
+          ><a href="/services/business-consulting/">Business Consulting</a
+          ><a href="/services/project-management/">Project Management</a
+          ><a href="/services/interim-management/">Interim Management</a
+          ><a href="/services/professional-coaching/">Professional Coaching</a>
+        </details>
+        <a href="/expertise/">Areas of Expertise</a
+        ><a href="/approach/">Our Approach</a>
+        <details>
+          <summary>About Us</summary>
+          <a href="/about-us/">Company</a><a href="/team/">Team</a
+          ><a href="/references/">References</a>
+        </details>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </dialog>
     <main id="content">
-      <article class="pad split detail" id="overview">
+      <article class="detail" id="overview">
+        <div class="pictures">
+          <img class="moving" alt="" src="/img/analytics.webp" /><img
+            class="portrait"
+            alt=""
+            src="/img/strategy.webp"
+            fetchpriority="high"
+          />
+        </div>
         <div>
-          <a class="back" href="/services/">← Back to services</a>
-          <div class="kicker">02 / DELIVERY</div>
           <h1>Project Management</h1>
           <p>
             We support in planning, managing and delivering strategic and
@@ -53,18 +78,13 @@
           </p>
           <a class="cta" href="#scope">Service delivery models ↓</a>
         </div>
-        <img class="front" src="/img/slide01.webp" alt="" />
+
+        <a class="back" href="/services/">← Back to services</a>
       </article>
-      <section id="scope" class="pad scope">
-        <img
-          class="moving"
-          src="/img/supply_chain_management.webp"
-          alt=""
-          loading="lazy"
-        />
+      <section id="scope" class="scope">
         <div class="pane">
           <a class="back" href="#overview">↑ Back to overview</a>
-          <div class="kicker">Project Management</div>
+
           <h2>Professional project leadership, scaled to your needs</h2>
           <ul>
             <li>
@@ -92,9 +112,38 @@
       </section>
     </main>
     <footer>
-      <a href="/">© ACCESSA GmbH</a><a href="/imprint/">Imprint</a
-      ><a href="/privacy-policy/">Privacy Policy</a
-      ><a href="https://www.linkedin.com/company/accessaconsulting">LinkedIn</a>
+      <div class="groups">
+        <details>
+          <summary>Services</summary>
+          <a href="/services/">All services</a
+          ><a href="/services/business-consulting/">Business Consulting</a
+          ><a href="/services/project-management/">Project Management</a
+          ><a href="/services/interim-management/">Interim Management</a
+          ><a href="/services/professional-coaching/">Professional Coaching</a>
+        </details>
+        <details>
+          <summary>Expertise</summary>
+          <a href="/expertise/">Areas of Expertise</a
+          ><a href="/approach/">Our Approach</a>
+        </details>
+        <details>
+          <summary>About Us</summary>
+          <a href="/about-us/">Company</a><a href="/team/">Team</a
+          ><a href="/references/">References</a>
+        </details>
+        <details>
+          <summary>Connect</summary>
+          <a href="/contact/">Contact</a
+          ><a href="https://www.linkedin.com/company/accessaconsulting"
+            >LinkedIn</a
+          >
+        </details>
+      </div>
+      <div class="legal-links">
+        <a href="/">© ACCESSA GmbH</a><a href="/imprint/">Imprint</a
+        ><a href="/privacy-policy/">Privacy Policy</a
+        ><a href="#content">Back to top ↑</a>
+      </div>
     </footer>
   </body>
 </html>

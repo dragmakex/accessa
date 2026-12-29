@@ -1,23 +1,31 @@
 "use strict";
 const menu = document.querySelector(".menu");
-const nav = document.querySelector("#nav");
-function setMenu(open) {
-  menu.setAttribute("aria-expanded", String(open));
-  menu.textContent = open ? "Close ×" : "Menu ☰";
-  nav.dataset.open = String(open);
+const drawer = document.querySelector("#drawer");
+menu.onclick = () => {
+  drawer.showModal();
+  menu.setAttribute("aria-expanded", "true");
+};
+drawer.querySelector(".close").onclick = () => drawer.close();
+drawer.onclick = (e) => {
+  if (e.clientX > drawer.getBoundingClientRect().right) drawer.close();
+};
+drawer.onclose = () => {
+  menu.setAttribute("aria-expanded", "false");
+  menu.focus({ preventScroll: true });
+};
+for (const link of drawer.querySelectorAll("a"))
+  if (link.pathname === location.pathname)
+    link.setAttribute("aria-current", "page");
+const desktop = matchMedia("(min-width:981px)");
+function footerLayout() {
+  for (const group of document.querySelectorAll("footer details"))
+    group.open = desktop.matches;
 }
-menu.addEventListener("click", () => setMenu(nav.dataset.open !== "true"));
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && nav.dataset.open === "true") {
-    setMenu(false);
-    menu.focus();
-  }
+footerLayout();
+desktop.addEventListener("change", footerLayout);
+window.addEventListener("pageshow", () => {
+  if (drawer.open) drawer.close();
 });
-for (const type of ["focusin", "click"])
-  document.addEventListener(type, (event) => {
-    if (nav.dataset.open === "true" && !event.target.closest("header"))
-      setMenu(false);
-  });
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 function carousel(hero) {
   const slides = hero.querySelectorAll(".scene");
