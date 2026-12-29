@@ -30,6 +30,10 @@ with sync_playwright() as pw:
     assert p.url.endswith('#services')
     assert not p.locator('a[href="/services/"],footer a[href^="/services/"]').count()
     assert p.locator('dialog a[href^="/services/"]').count()==4
+    contact=p.get_by_role('link', name='Let’s turn business challenges into tangible results.',exact=True)
+    contact.click()
+    p.wait_for_url('**/contact/')
+    go('#services')
     shot('portfolio')
     links=p.locator('.rail a')
     assert links.count()==4
@@ -101,7 +105,10 @@ with sync_playwright() as pw:
                 if path not in ['privacy-policy/', 'imprint/']:
                     assert p.locator('dialog nav a[aria-current="page"]').count()==1
                 assert p.locator('nav a,nav summary').evaluate_all("els=>els.every(e=>{const s=getComputedStyle(e);return s.borderBottomWidth==='0px'&&s.boxShadow==='none'&&s.textDecorationLine==='none'})")
-                p.locator('dialog summary').first.click()
+                if path in paths:
+                    assert p.locator('dialog details[open] a[aria-current="page"]').is_visible()
+                else:
+                    p.locator('dialog summary').first.click()
                 p.locator('dialog details a').first.wait_for(state='visible')
                 p.keyboard.press('Escape')
                 assert not p.locator('dialog').is_visible()

@@ -10,6 +10,10 @@ updateHeader();
 for (const group of drawer.querySelectorAll("details"))
   group.name = "navigation";
 menu.onclick = () => {
+  const services = drawer
+    .querySelector('a[aria-current="page"][href^="/services/"]')
+    ?.closest("details");
+  if (services) services.open = true;
   drawer.showModal();
   drawer.scrollTop = 0;
   menu.setAttribute("aria-expanded", "true");
