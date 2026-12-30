@@ -47,6 +47,59 @@ window.addEventListener("pageshow", () => {
   if (drawer.open) drawer.close();
 });
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+// Animate the content, leaving native summary activation and focus intact.
+const easing = [0.25, 1, 0.5, 1];
+for (const group of document.querySelectorAll("details")) {
+  const summary = group.querySelector("summary");
+  const panel = document.createElement("div");
+  panel.className = "disclosure";
+  while (summary.nextSibling) panel.append(summary.nextSibling);
+  group.append(panel);
+  let active;
+  function reset() {
+    active?.stop();
+    active = null;
+    panel.style.removeProperty("height");
+    panel.style.removeProperty("opacity");
+    panel.classList.remove("moving-panel");
+    panel.inert = false;
+  }
+  group.addEventListener("toggle", () => {
+    if (!group.open) reset();
+  });
+  reduced.addEventListener("change", () => {
+    if (active) {
+      group.open = !panel.inert;
+      reset();
+    }
+  });
+  summary.addEventListener("click", (event) => {
+    if (reduced.matches || !window.Motion || !panel.animate) return;
+    event.preventDefault();
+    const opening = !group.open || panel.inert;
+    const h = group.open ? panel.getBoundingClientRect().height : 0;
+    const opacity = group.open ? Number(getComputedStyle(panel).opacity) : 0;
+    reset();
+    group.open = true;
+    const target = opening ? panel.getBoundingClientRect().height : 0;
+    panel.inert = !opening;
+    panel.classList.add("moving-panel");
+    const animation = Motion.animate(
+      panel,
+      {
+        height: [`${h}px`, `${target}px`],
+        opacity: [opacity, opening ? 1 : 0],
+      },
+      { duration: opening ? 0.46 : 0.34, ease: easing },
+    );
+    active = animation;
+    animation.then(() => {
+      if (active !== animation) return;
+      group.open = opening;
+      reset();
+    });
+  });
+}
 function carousel(hero) {
   const slides = hero.querySelectorAll(".scene");
   const titles = [
@@ -128,7 +181,7 @@ if ("IntersectionObserver" in window) {
   });
   document
     .querySelectorAll(
-      "main h2,main .stack h2,.rail a,.team article,.area,.step,.scope li,.map,form label,footer",
+      "main h2,main .stack h2,.rail a,.team article,.area,.step,.scope li:not(.highlights li, details li),.map,form label,footer",
     )
     .forEach((el) => reveal.observe(el));
 }
@@ -240,7 +293,7 @@ function enter(element, transform) {
   Motion.animate(
     element,
     { opacity: [0, 1], transform: [transform, "none"] },
-    { duration: 0.65, ease: [0.25, 1, 0.5, 1] },
+    { duration: 0.65, ease: easing },
   );
 }
 enter(document.querySelector("main"), "translateY(16px)");
