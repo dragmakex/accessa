@@ -38,6 +38,12 @@ with sync_playwright() as pw:
             """()=>{const j=document.querySelector('.journey'),stage=j.firstElementChild;return [scrollY+j.getBoundingClientRect().top-parseFloat(getComputedStyle(stage).top),(j.offsetHeight-stage.offsetHeight)/3]}"""
         )
         assert top is not None and step > 0, (w, top, step)
+        if w >= 900:
+            assert p.locator(".step").evaluate_all("""steps=>steps.every(step=>{
+                const rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
+                return step.offsetWidth<=52*rem && step.querySelector('img').offsetWidth<=20*rem &&
+                    parseFloat(getComputedStyle(step.querySelector('h2')).fontSize)<=2.75*rem;
+            })"""), w
         for i in [0, 1, 2, 3, 2, 1, 0]:
             p.evaluate(
                 'y=>window.scrollTo({top:y,behavior:"instant"})',
