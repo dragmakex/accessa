@@ -239,12 +239,17 @@ small {
 .pane h2 {
   font-size: clamp(26px, 3vw, 48px);
 }
-.moving {
-  animation: drift 18s ease-in-out infinite alternate;
+@media (prefers-reduced-motion: no-preference) {
+  .pictures .moving {
+    animation: service-reveal 5s cubic-bezier(0.22, 0.55, 0.35, 1);
+  }
 }
-@keyframes drift {
+@keyframes service-reveal {
+  from {
+    transform: translate(var(--pan, -1.6%), var(--lift, 0%)) scale(1.08);
+  }
   to {
-    transform: scale(1.13) translateX(3%);
+    transform: translate(0, 0) scale(1);
   }
 }
 .scope {
