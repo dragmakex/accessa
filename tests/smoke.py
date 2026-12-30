@@ -72,6 +72,9 @@ with sync_playwright() as pw:
         trigger.click()
         profile=p.get_by_role('dialog',name=name)
         profile.wait_for()
+        social=profile.get_by_role('link', name=f'{name} on LinkedIn')
+        assert social.is_visible() and social.get_attribute('href').startswith('https://www.linkedin.com/in/')
+        assert not social.inner_text().strip() and social.locator('img').evaluate('e=>e.naturalWidth>0')
         assert p.url.endswith('/team/') and profile.locator('p').count()>1
         p.keyboard.press('Escape')
         profile.wait_for(state='hidden')

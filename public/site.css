@@ -1120,3 +1120,18 @@ nav details a:nth-of-type(4) {
 .title-band h1 {
   margin: 0;
 }
+.linkedin {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px 0 12px -8px;
+}
+.linkedin img {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+}
+.linkedin:is(:hover, :focus-visible) {
+  background: #3478b910;
+}
