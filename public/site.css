@@ -622,7 +622,7 @@ footer summary:after {
   }
 }
 .biography li::marker {
-  color: white;
+  color: var(--blue);
 }
 summary::-webkit-details-marker {
   display: none;
@@ -883,9 +883,7 @@ dialog.closing {
   aspect-ratio: 1;
   object-fit: cover;
 }
-.biography h1 {
-  font-size: clamp(32px, 4vw, 64px);
-}
+
 .biography {
   align-items: start;
   overflow-wrap: anywhere;
@@ -1094,15 +1092,19 @@ nav details a:nth-of-type(4) {
   color: var(--blue);
 }
 
-.pictures .map {
-  display: block;
-  background: white;
-  padding: 16px;
-}
-.detail address a,
+.listing address a,
 .biography a:not(.cta) {
-  color: white;
+  color: var(--blue);
   text-decoration: underline;
+}
+.listing .step small {
+  color: var(--blue);
+}
+.listing.biography img {
+  max-width: 26rem;
+}
+.title-band p {
+  max-width: 68ch;
 }
 .listing,
 .title-band + .pad {

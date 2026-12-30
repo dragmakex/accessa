@@ -41,6 +41,7 @@ with sync_playwright() as pw:
     for path in paths:
         p.locator(f'.rail a[href="/{path}"]').click()
         p.wait_for_url('**/'+path)
+        assert p.locator('.detail .portrait').is_visible()
         p.locator('a[href="#scope"]').click()
         assert p.url.endswith('#scope')
         assert not p.locator('a[href="#overview"]').count()
@@ -76,7 +77,7 @@ with sync_playwright() as pw:
         profile.wait_for(state='hidden')
         assert trigger.evaluate('e=>e===document.activeElement')
     go('approach/')
-    assert p.locator('.detail .portrait').count()==1
+    assert p.locator('.title-band h1').is_visible() and not p.locator('main img').count()
     assert p.locator('.step').count()==4
     assert p.request.get('http://127.0.0.1:4182/references/').status==404
     go('contact/')
