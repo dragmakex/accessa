@@ -241,15 +241,26 @@ small {
 }
 @media (prefers-reduced-motion: no-preference) {
   .pictures .moving {
-    animation: service-reveal 5s cubic-bezier(0.22, 0.55, 0.35, 1);
+    /* Keep the pan moving through each zoom reversal, and vice versa. */
+    animation:
+      service-pan 12s ease-in-out -6s infinite alternate,
+      service-zoom 12s ease-in-out infinite alternate;
   }
 }
-@keyframes service-reveal {
+@keyframes service-pan {
   from {
-    transform: translate(var(--pan, -1.6%), var(--lift, 0%)) scale(1.08);
+    translate: var(--pan, -1.6%) var(--lift, 0%);
   }
   to {
-    transform: translate(0, 0) scale(1);
+    translate: calc(-1 * var(--pan, -1.6%)) calc(-1 * var(--lift, 0%));
+  }
+}
+@keyframes service-zoom {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1.13);
   }
 }
 .scope {
