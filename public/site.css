@@ -243,8 +243,8 @@ small {
   .pictures .moving {
     /* Keep the pan moving through each zoom reversal, and vice versa. */
     animation:
-      service-pan 12s ease-in-out -6s infinite alternate,
-      service-zoom 12s ease-in-out infinite alternate;
+      service-pan 7s ease-in-out -3.5s infinite alternate,
+      service-zoom 7s ease-in-out infinite alternate;
   }
 }
 @keyframes service-pan {
@@ -321,10 +321,12 @@ input,
 textarea {
   display: block;
   width: 100%;
-  border: 1px solid #9ca3af;
-  padding: 14px;
+  border: 0;
+  border-bottom: 1px solid #9ca3af;
+  background: transparent;
+  padding: 12px 2px;
   margin-top: 6px;
-  color: inherit;
+  color: #374151;
 }
 .legal {
   max-width: min(100%, 82ch);
@@ -1022,8 +1024,12 @@ summary {
   font-size: 0.411em;
   letter-spacing: 0.013em;
   font-weight: 650;
-  color: var(--blue);
+  color: #d1d5db;
+  transition: color 0.3s;
   margin-top: 0.21em;
+}
+.brand:is(:hover, :focus-visible) small {
+  color: #93b8e4;
 }
 .pad.split strong {
   display: block;
@@ -1061,11 +1067,12 @@ summary {
 @media (min-width: 900px) {
   #overview {
     grid-template-columns: minmax(0, 0.87fr) minmax(0, 1fr);
+    align-items: end;
   }
   .pictures .portrait {
     width: 72%;
     max-width: 440px;
-    margin-left: auto;
+    margin-inline: auto;
   }
 }
 @media (max-width: 899px) {
@@ -1366,7 +1373,7 @@ summary {
 input:focus,
 textarea:focus {
   border-color: var(--blue);
-  box-shadow: 0 0 0 3px #3264ab1a;
+  box-shadow: 0 1px 0 0 var(--blue);
 }
 .scope summary:is(:hover, :focus-visible) {
   color: var(--ink);
@@ -1409,114 +1416,140 @@ footer summary:is(:hover, :focus-visible) {
     min-height: 0;
   }
 }
-.journey {
-  max-width: 52rem;
-  margin-inline: auto;
-  overflow-anchor: none;
-}
-.journey + .cta {
-  margin-left: max(0px, calc(50% - 26rem));
-  margin-top: 2rem;
-}
 .stages {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.step + .step {
+.step {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  gap: 6%;
+  padding: 2rem 0;
   border-top: 1px solid #e5e7eb;
 }
-.step h2 {
-  margin: 0;
-  font-size: clamp(1.375rem, 2.2vw, 1.875rem);
-}
-.step button {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 3.85rem;
-  padding: 0.65rem 0;
-  text-align: left;
-  background: none;
-  letter-spacing: inherit;
-  color: #596777;
-  font-weight: 550;
-  scroll-margin-top: 5rem;
+.step img {
+  aspect-ratio: 1;
+  width: min(100%, 57svh, 32rem);
+  justify-self: end;
 }
 .ordinal {
-  display: inline-block;
-  flex: none;
-  width: 3rem;
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-.step button[aria-expanded="true"] {
-  color: var(--ink);
-  font-weight: 780;
-  cursor: default;
-}
-.step[aria-current] .ordinal,
-.step button:not([aria-disabled]):hover {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
   color: var(--blue);
+  font-size: clamp(20px, 2vw, 34px);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
 }
-.step button:focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 2px;
+.ordinal span {
+  color: #596777;
+  font-size: 0.7em;
+  white-space: pre;
+}
+.step h2 {
+  margin: 0.45em 0 0.28em;
+  font-size: clamp(30px, 5vw, 5rem);
 }
 .step p {
+  font-size: clamp(18px, 1.8vw, 1.7rem);
+  line-height: 1.45;
+  max-width: 32ch;
   margin: 0;
-  padding: 0 0 1rem 3rem;
-  font-size: 1.0625rem;
-  line-height: 1.5;
-  text-wrap: pretty;
 }
-.step img {
-  height: min(48vw, 14rem);
-  margin-bottom: 1rem;
-}
-.interactive .step-panel {
-  display: grid;
-  grid-template-rows: 1fr;
-  transition: grid-template-rows 0.38s var(--ease);
-}
-.interactive .step:not([aria-current]) .step-panel {
-  grid-template-rows: 0fr;
-}
-.step-panel > div {
-  min-height: 0;
-  overflow: hidden;
-}
-.interactive .step img {
-  transition: opacity 0.38s var(--ease);
-  pointer-events: none;
-}
-.interactive .step:not([aria-current]) img {
-  opacity: 0;
-}
-@media (min-width: 760px) {
-  .journey.interactive {
-    position: relative;
-    display: grid;
-    align-items: center;
-    min-height: 20rem;
-    grid-template-columns: 52% 1fr;
+@media (min-width: 900px) {
+  .journey {
+    max-width: 52rem;
+    margin-inline: auto;
   }
-  .interactive .step img {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: min(42%, 20rem);
-    height: auto;
-    aspect-ratio: 1;
-    margin: 0;
+  .step {
+    grid-template-columns: minmax(0, 1fr) min(40%, 38svh, 20rem);
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: 1.5rem;
   }
-  .step button {
-    min-height: 4rem;
+  .step img {
+    width: 100%;
+  }
+  .ordinal {
+    font-size: 1.125rem;
+  }
+  .step h2 {
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    margin-block: 0.25em;
   }
   .step p {
     font-size: 1.125rem;
+    text-wrap: balance;
   }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .step {
+    grid-template-columns: 100%;
+    gap: 1.4rem;
+    align-content: center;
+  }
+  .step img {
+    width: 100%;
+    height: min(38svh, 80vw);
+    aspect-ratio: auto;
+  }
+  .step h2 {
+    font-size: clamp(36px, 10vw, 56px);
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .journey.pinned {
+    position: relative;
+    overflow-anchor: none;
+    height: calc(var(--travel) + var(--stage));
+  }
+  .pinned .stages {
+    display: grid;
+    position: sticky;
+    top: var(--pin);
+    height: var(--stage);
+  }
+  .pinned .step {
+    grid-area: 1/1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease-out;
+  }
+  .pinned .step[aria-current] {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.28s ease-in-out 0.07s;
+  }
+  .pinned .step > div {
+    transform: translateY(10px);
+    transition: transform 0.36s var(--ease);
+  }
+  .pinned .step[aria-current] > div {
+    transform: none;
+  }
+  .pinned .step img {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.36s var(--ease);
+  }
+  .pinned .step:not([aria-current]) img {
+    clip-path: inset(0 0 8% 0);
+  }
+}
+@media (max-height: 500px) {
+  .step {
+    padding: 10px 0;
+  }
+  .step img {
+    width: min(100%, 50svh);
+  }
+  .step p {
+    font-size: 16px;
+  }
+  .step h2 {
+    font-size: 26px;
+  }
+}
+#services {
+  scroll-margin-top: -104px;
 }
