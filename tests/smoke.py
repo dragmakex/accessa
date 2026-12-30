@@ -57,7 +57,7 @@ with sync_playwright() as pw:
     go('expertise/')
     assert not p.locator('main > :first-child img').count()
     assert p.locator('.title-band h1').is_visible()
-    p.locator('.detail a[href^="#"]').click()
+    assert not p.get_by_text('Explore our expertise',exact=True).count()
     panels=p.locator('#areas').get_by_role('region')
     assert panels.count()==2
     for el in panels.all():
