@@ -3,7 +3,7 @@ import os
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(executable_path=os.getenv("CHROME"))
-    p = browser.new_page(viewport={"width": 1440, "height": 900})
+    p = browser.new_page(has_touch=True, viewport={"width": 1440, "height": 900})
     p.set_default_timeout(15000)
     errors = []
     p.on("pageerror", lambda e: errors.append(str(e)))
@@ -34,48 +34,44 @@ with sync_playwright() as pw:
     ]:
         p.set_viewport_size(dict(width=w, height=h))
         p.wait_for_timeout(100)
-        top, step = p.evaluate(
-            """()=>{const j=document.querySelector('.journey'),stage=j.firstElementChild;return [scrollY+j.getBoundingClientRect().top-parseFloat(getComputedStyle(stage).top),(j.offsetHeight-stage.offsetHeight)/3]}"""
-        )
-        assert top is not None and step > 0, (w, top, step)
-        if w >= 900:
-            assert p.locator(".step").evaluate_all("""steps=>steps.every(step=>{
-                const rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
-                return step.offsetWidth<=52*rem && step.querySelector('img').offsetWidth<=20*rem &&
-                    parseFloat(getComputedStyle(step.querySelector('h2')).fontSize)<=2.75*rem;
-            })"""), w
-        for i in [0, 1, 2, 3, 2, 1, 0]:
-            p.evaluate(
-                'y=>window.scrollTo({top:y,behavior:"instant"})',
-                top + i * step,
-            )
-            p.wait_for_timeout(90)
-            assert (
-                p.locator(".step[aria-current] h2").inner_text()
-                == ["Understand", "Design", "Deliver", "Sustain"][i]
+        group = p.locator(".journey")
+        buttons = group.get_by_role("button")
+        assert buttons.count() == 4
+        for i in [1, 3, 2, 0]:
+            button = buttons.nth(i)
+            if w < 760:
+                button.tap()
+            else:
+                button.click()
+            p.wait_for_timeout(480)
+            assert button.get_attribute("aria-expanded") == "true"
+            assert group.locator("[aria-expanded=true]").count() == 1
+            assert group.evaluate(
+                """(g,i)=>{
+              let rows=[...g.querySelectorAll('.step')], rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
+              return g.offsetHeight<=(innerWidth>=760?26:40)*rem && rows.every((r,k)=>{
+                let pic=r.querySelector('img'), b=r.querySelector('button').getBoundingClientRect();
+                return b.height>=44 && b.right<=innerWidth && pic.naturalWidth &&
+                  (Number(getComputedStyle(pic).opacity)===1)===(k===i) &&
+                  (r.querySelector('p').parentElement.offsetHeight>0)===(k===i);
+              });
+            }""",
+                i,
             ), (w, i)
-            box = p.locator(".step[aria-current]").bounding_box()
-            assert box["y"] >= -1 and box["y"] + box["height"] <= h + 1, (w, box)
-            if i == 3 and w in [360, 1440]:
-                p.wait_for_timeout(680)
-                assert p.locator(".step").evaluate_all(
-                    "els=>els.filter(e=>getComputedStyle(e).opacity>0).length===1"
-                )
-                if "SHOTS" in os.environ:
-                    p.screenshot(path=os.environ["SHOTS"] + str(w) + ".jpg")
+        if w == 1440:
+            group.evaluate('g=>g.scrollIntoView({block:"center",behavior:"instant"})')
+            group.hover()
+            for direction, i in [(1, 1), (1, 2), (1, 3), (-1, 2), (-1, 1), (-1, 0)]:
+                p.mouse.wheel(0, direction * 800)
+                p.wait_for_timeout(500)
+                assert buttons.nth(i).get_attribute("aria-expanded") == "true", i
+            y = p.evaluate("scrollY")
+            p.mouse.wheel(0, -300)
+            p.wait_for_timeout(300)
+            assert p.evaluate("scrollY") < y
         print(w, "ok")
-    p.set_viewport_size(dict(width=360, height=780))
-    p.wait_for_timeout(150)
-    p.evaluate('scrollTo({top:0,behavior:"instant"})')
-    p.wait_for_timeout(100)
-    for direction, i in [(1, 0), (1, 1), (1, 2), (1, 3), (-1, 2), (-1, 1), (-1, 0)]:
-        p.mouse.wheel(0, 1800 * direction)
-        p.wait_for_timeout(700)
-        assert (
-            p.locator(".step[aria-current] h2").inner_text()
-            == ["Understand", "Design", "Deliver", "Sustain"][i]
-        ), i
     p.emulate_media(reduced_motion="reduce")
-    p.locator(".listing .cta").click()
-    p.wait_for_url("**/#services")
+    buttons.nth(3).press("Enter")
+    assert buttons.nth(3).get_attribute("aria-expanded") == "true"
+    assert not group.evaluate("g=>g.getAnimations({subtree:true}).length")
     assert not errors, errors
