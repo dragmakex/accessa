@@ -43,13 +43,6 @@ const current = location.pathname;
 for (const link of drawer.querySelectorAll("a"))
   if (new URL(link.href).pathname === current)
     link.setAttribute("aria-current", "page");
-const desktop = matchMedia("(min-width:981px)");
-function footerLayout() {
-  for (const group of document.querySelectorAll("footer details"))
-    group.open = desktop.matches;
-}
-footerLayout();
-desktop.addEventListener("change", footerLayout);
 window.addEventListener("pageshow", () => {
   if (drawer.open) drawer.close();
 });
@@ -257,8 +250,10 @@ window.addEventListener("pageshow", (event) => {
 });
 for (const trigger of document.querySelectorAll("button.profile")) {
   trigger.onclick = () => {
-    const panel = trigger.nextElementSibling.content
-      .querySelector("dialog")
+    const panel = trigger
+      .closest("article")
+      .querySelector("template")
+      .content.querySelector("dialog")
       .cloneNode(true);
     document.body.append(panel);
     panel.onclose = () => {

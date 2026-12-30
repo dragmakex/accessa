@@ -9,9 +9,9 @@
       content="Hands-on finance and supply chain expertise for industrial companies in Switzerland, Germany and Austria."
     />
     <meta property="og:image" content="https://accessa.ch/img/slide04.webp" />
-    <link rel="stylesheet" href="/site.css?v=uniform17" />
+    <link rel="stylesheet" href="/site.css?v=review19" />
     <script defer src="/vendor/framer-motion-mini.js"></script>
-    <script defer src="/site.js?v=nav16"></script>
+    <script defer src="/site.js?v=review19"></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -23,7 +23,11 @@
         aria-controls="drawer"
       >
         <span></span></button
-      ><a class="brand" href="/"><img alt="" src="/img/mark.png" />ACCESSA</a>
+      ><a class="brand" href="/"
+        ><img alt="" src="/img/mark.png" /><span
+          >ACCESSA<small>Accelerator of success</small></span
+        ></a
+      >
     </header>
     <dialog id="drawer" aria-label="Main menu">
       <button class="close" aria-label="Close menu" autofocus>×</button>
@@ -48,22 +52,23 @@
     <main id="content">
       <section class="detail title-band">
         <div>
-          <h1>Areas of Expertise</h1>
+          <h1>Where we can help?</h1>
           <p>
-            We help industrial companies manage costs, plan production and keep
-            materials moving through the supply chain.
+            We support industrial companies manage costs, plan production and
+            keep materials moving through the supply chain.
           </p>
         </div>
       </section>
       <section class="listing" id="areas" aria-label="Areas of Expertise">
-        <div class="grid">
+        <div class="areas">
           <article class="area">
-            <img src="/img/financial_management.webp" alt="" />
-            <h2>Financial Management</h2>
+            <div class="area-heading">
+              <h2>Financial Management</h2>
+              <img src="/img/financial_management.webp" alt="" />
+            </div>
             <div
-              class="scroll"
+              class="area-copy"
               role="region"
-              tabindex="0"
               aria-label="Financial Management"
             >
               <p>
@@ -130,12 +135,13 @@
             </div>
           </article>
           <article class="area">
-            <img src="/img/supply_chain_management.webp" alt="" />
-            <h2>Supply Chain Management</h2>
+            <div class="area-heading">
+              <h2>Supply Chain Management</h2>
+              <img src="/img/supply_chain_management.webp" alt="" />
+            </div>
             <div
-              class="scroll"
+              class="area-copy"
               role="region"
-              tabindex="0"
               aria-label="Supply Chain Management"
             >
               <p>

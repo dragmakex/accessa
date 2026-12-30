@@ -19,8 +19,11 @@ with sync_playwright() as pw:
     assert not p.locator('.controls,.track').count()
     p.wait_for_timeout(900)
     shot('accessa')
+    assert p.get_by_text('Accelerator of success', exact=True).is_visible()
+    assert not p.locator('footer details[open]').count()
+    assert 'our customers' in p.locator('main').inner_text()
     for selector in ['footer', '.stack']:
-        assert p.locator(selector).evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(31, 41, 55)'
+        assert p.locator(selector).evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(55, 65, 81)'
     for line in ['Beyond Advice.', 'Your Partner in','Side by Side.']:
         p.keyboard.press("ArrowRight")
         p.wait_for_timeout(120)
@@ -47,6 +50,12 @@ with sync_playwright() as pw:
         assert not p.locator('a[href="#overview"]').count()
         assert p.locator('#scope ul li').first.evaluate("e=>getComputedStyle(e).listStyleType==='square' && getComputedStyle(e,'::marker').color===getComputedStyle(document.querySelector('#scope h2')).color")
         if 'interim-management' in path:
+            groups=p.locator('#scope details')
+            assert groups.count()==2
+            for group in groups.all():
+                assert not group.evaluate('e=>e.open')
+                group.locator('summary').click()
+                assert group.locator('p').first.is_visible()
             assert p.locator('#scope ol li h3').all_text_contents()==['Assess & Align','Lead & Stabilise','Improve & Deliver','Handover & Sustain']
         top=p.get_by_role('link',name='Back to top')
         assert top.inner_text()=='↑'
@@ -61,7 +70,7 @@ with sync_playwright() as pw:
     panels=p.locator('#areas').get_by_role('region')
     assert panels.count()==2
     for el in panels.all():
-        assert el.evaluate('(e)=>{e.scrollTop=100;return e.scrollTop>0}')
+        assert el.evaluate('e=>e.scrollHeight<=e.clientHeight+1')
     go('team/')
     assert not p.locator('main > :first-child img').count()
     assert p.locator('.title-band h1').is_visible()
@@ -69,7 +78,7 @@ with sync_playwright() as pw:
     assert p.locator('h3').all_text_contents()[-2:]==['Alexander Staikov','Prakash Muniyal']
     for name in p.locator('main h3').all_text_contents():
         trigger=p.get_by_role('button',name=f'View profile: {name}')
-        trigger.click()
+        trigger.locator('img').click()
         profile=p.get_by_role('dialog',name=name)
         profile.wait_for()
         social=profile.get_by_role('link', name=f'{name} on LinkedIn')
