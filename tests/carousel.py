@@ -9,6 +9,11 @@ with sync_playwright() as pw:
     errors = []
     p.on("pageerror", lambda e: errors.append(str(e)))
     assert p.goto(os.getenv("BASE", "http://127.0.0.1:4182/"), timeout=30000).ok
+    if "pinggy" in os.getenv("BASE", ""):
+        gate = p.get_by_text("Enter site", exact=True)
+        if gate.count():
+            gate.click()
+            p.wait_for_function("!!document.querySelector('#services')")
     p.wait_for_timeout(800)
     p.evaluate("document.querySelector('#services').scrollIntoView()")
     p.mouse.move(40, 860)
