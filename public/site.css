@@ -1452,6 +1452,8 @@ footer summary:is(:hover, :focus-visible) {
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .journey.pinned {
+    position: relative;
+    overflow-anchor: none;
     height: calc(var(--travel) + var(--stage));
   }
   .pinned .stages {
@@ -1464,23 +1466,23 @@ footer summary:is(:hover, :focus-visible) {
     grid-area: 1/1;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.32s ease;
+    transition: opacity 0.2s ease-out;
   }
   .pinned .step[aria-current] {
     opacity: 1;
     pointer-events: auto;
-    transition-delay: 0.12s;
+    transition: opacity 0.28s ease-in-out 0.07s;
   }
   .pinned .step > div {
-    transform: translateY(14px);
-    transition: transform 0.5s var(--ease);
+    transform: translateY(10px);
+    transition: transform 0.36s var(--ease);
   }
   .pinned .step[aria-current] > div {
     transform: none;
   }
   .pinned .step img {
     clip-path: inset(0 0 0 0);
-    transition: clip-path 0.5s var(--ease);
+    transition: clip-path 0.36s var(--ease);
   }
   .pinned .step:not([aria-current]) img {
     clip-path: inset(0 0 8% 0);

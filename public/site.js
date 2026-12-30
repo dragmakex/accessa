@@ -333,53 +333,148 @@ if (contact)
     link.click();
     link.remove();
   };
-// A native document scroll drives both directions; never capture wheel or touch.
+// Keep real page positions for keyboard navigation, history and touch scrolling.
 const journey = document.querySelector(".journey");
 if (journey) {
   const steps = [...journey.querySelectorAll(".step")];
+  const last = steps.length - 1;
 
   let current = -1,
-    frame,
     pin,
-    stride;
+    stride,
+    quietUntil = 0,
+    delta = 0,
+    lastWheel = 0;
+  function progress() {
+    return (pin - journey.getBoundingClientRect().top) / stride;
+  }
   function sync() {
-    frame = 0;
     if (!journey.classList.contains("pinned")) return;
-    const index = Math.max(
-      0,
-      Math.min(
-        steps.length - 1,
-        Math.floor((pin - journey.getBoundingClientRect().top) / stride),
-      ),
-    );
-    if (current === index) return;
+    const position = progress();
+    // Ignore small movements around a boundary when momentum reverses.
+    if (Math.abs(position - current) < 0.56 && current >= 0) return;
+    const next = Math.max(0, Math.min(last, Math.round(position)));
+    if (next === current) return;
     steps[current]?.removeAttribute("aria-current");
-    steps[index].setAttribute("aria-current", "step");
-    current = index;
+    steps[next].setAttribute("aria-current", "step");
+    current = next;
   }
   function layout() {
     journey.classList.remove("pinned");
     steps[current]?.removeAttribute("aria-current");
     current = -1;
     if (reduced.matches) return;
-    const available = window.innerHeight - (window.innerWidth < 900 ? 48 : 0);
+    const available = innerHeight - (innerWidth < 900 ? 48 : 0);
     const height = Math.max(...steps.map((step) => step.offsetHeight));
     if (height > available) return;
-    pin = window.innerHeight - available + (available - height) / 2;
-    stride = Math.round(available * 0.76);
+    pin = Math.min(
+      innerHeight - available + (available - height) / 2,
+      journey.getBoundingClientRect().top + scrollY - 64,
+    );
+    stride = Math.min(380, Math.round(available * 0.4));
     journey.style.setProperty("--pin", `${pin}px`);
     journey.style.setProperty("--stage", `${height}px`);
-    journey.style.setProperty("--travel", `${stride * steps.length}px`);
+    journey.style.setProperty("--travel", `${stride * last}px`);
+
     journey.classList.add("pinned");
+    // Tall displays may reach the footer before the last stop. Reserve only the shortfall.
+    const tail =
+      document.documentElement.scrollHeight -
+      scrollY -
+      journey.getBoundingClientRect().bottom;
+    const required = Math.ceil(innerHeight - pin - tail);
+    if (required > height)
+      journey.style.setProperty("--stage", `${required}px`);
     sync();
   }
+  // Consume only vertical wheel bursts within the sequence. Release at either end.
+  function move(target, pos) {
+    quietUntil = performance.now() + 480;
+    window.scrollBy({ top: (target - pos) * stride, behavior: "smooth" });
+  }
+  let start, consumed;
   window.addEventListener(
-    "scroll",
-    () => {
-      if (!frame) frame = requestAnimationFrame(sync);
+    "touchstart",
+    (e) => {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+      consumed = false;
     },
     { passive: true },
   );
+  window.addEventListener(
+    "touchmove",
+    (e) => {
+      if (
+        !start ||
+        current < 0 ||
+        drawer.open ||
+        !e.cancelable ||
+        e.touches.length !== 1
+      )
+        return;
+      if (consumed) {
+        e.preventDefault();
+        return;
+      }
+      const finger = e.touches[0],
+        dy = start.clientY - finger.clientY;
+      if (Math.abs(dy) <= Math.abs(start.clientX - finger.clientX)) return;
+      const pos = progress(),
+        target = nextStop(pos, Math.sign(dy));
+      if (
+        target < 0 ||
+        target > last ||
+        Math.abs(pos - target) * stride > innerHeight * 0.8
+      )
+        return;
+      e.preventDefault();
+      if (Math.abs(dy) < 24) return;
+      consumed = true;
+      if (performance.now() >= quietUntil) move(target, pos);
+    },
+    { passive: false },
+  );
+  function nextStop(pos, dir) {
+    return dir > 0
+      ? Math.max(0, Math.floor(pos + 0.02) + 1)
+      : Math.min(last, Math.ceil(pos - 0.02) - 1);
+  }
+  function wheel(e) {
+    if (
+      current < 0 ||
+      drawer.open ||
+      !e.cancelable ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      Math.abs(e.deltaY) <= Math.abs(e.deltaX)
+    )
+      return;
+    const distance =
+      e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+    const pos = progress(),
+      dir = Math.sign(distance),
+      now = performance.now();
+    if (now < quietUntil) {
+      e.preventDefault();
+      return;
+    }
+    const target = nextStop(pos, dir);
+    if (target < 0 || target > last) return;
+    if (
+      (pos < -0.02 || pos > last + 0.02) &&
+      Math.abs(target - pos) * stride > Math.abs(distance)
+    )
+      return;
+    e.preventDefault();
+    if (now - lastWheel > 150 || Math.sign(delta) !== dir) delta = 0;
+    lastWheel = now;
+    delta += distance;
+    if (Math.abs(delta) < 28) return;
+    delta = 0;
+    move(target, pos);
+  }
+  window.addEventListener("wheel", wheel, { passive: false });
+  window.addEventListener("scroll", sync, { passive: true });
   window.addEventListener("resize", layout);
   reduced.addEventListener("change", layout);
   window.addEventListener("pageshow", layout);

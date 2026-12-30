@@ -35,13 +35,13 @@ with sync_playwright() as pw:
         p.set_viewport_size(dict(width=w, height=h))
         p.wait_for_timeout(100)
         top, step = p.evaluate(
-            """()=>{const j=document.querySelector('.journey'),stage=j.firstElementChild;return [scrollY+j.getBoundingClientRect().top-parseFloat(getComputedStyle(stage).top),(j.offsetHeight-stage.offsetHeight)/4]}"""
+            """()=>{const j=document.querySelector('.journey'),stage=j.firstElementChild;return [scrollY+j.getBoundingClientRect().top-parseFloat(getComputedStyle(stage).top),(j.offsetHeight-stage.offsetHeight)/3]}"""
         )
         assert top is not None and step > 0, (w, top, step)
         for i in [0, 1, 2, 3, 2, 1, 0]:
             p.evaluate(
                 'y=>window.scrollTo({top:y,behavior:"instant"})',
-                top + (i + 0.25) * step,
+                top + i * step,
             )
             p.wait_for_timeout(90)
             assert (
@@ -58,6 +58,17 @@ with sync_playwright() as pw:
                 if "SHOTS" in os.environ:
                     p.screenshot(path=os.environ["SHOTS"] + str(w) + ".jpg")
         print(w, "ok")
+    p.set_viewport_size(dict(width=360, height=780))
+    p.wait_for_timeout(150)
+    p.evaluate('scrollTo({top:0,behavior:"instant"})')
+    p.wait_for_timeout(100)
+    for direction, i in [(1, 0), (1, 1), (1, 2), (1, 3), (-1, 2), (-1, 1), (-1, 0)]:
+        p.mouse.wheel(0, 1800 * direction)
+        p.wait_for_timeout(700)
+        assert (
+            p.locator(".step[aria-current] h2").inner_text()
+            == ["Understand", "Design", "Deliver", "Sustain"][i]
+        ), i
     p.emulate_media(reduced_motion="reduce")
     p.locator(".listing .cta").click()
     p.wait_for_url("**/#services")
