@@ -45,6 +45,8 @@ with sync_playwright() as pw:
         p.locator(f'.rail a[href="/{path}"]').click()
         p.wait_for_url('**/'+path)
         assert p.locator('.detail .portrait').is_visible()
+        assert p.locator('.pictures .moving').evaluate('e=>getComputedStyle(e).filter.includes("blur(")')
+        assert p.locator('.portrait').evaluate('e=>getComputedStyle(e).filter==="none"')
         p.locator('a[href="#scope"]').click()
         assert p.url.endswith('#scope')
         assert not p.locator('a[href="#overview"]').count()
@@ -89,8 +91,9 @@ with sync_playwright() as pw:
         profile.wait_for(state='hidden')
         assert trigger.evaluate('e=>e===document.activeElement')
     go('approach/')
-    assert p.locator('.title-band h1').is_visible() and not p.locator('main img').count()
+    assert p.locator('.title-band h1').is_visible() and not p.locator('.title-band img').count()
     assert p.locator('.step').count()==4
+    assert p.locator('.step img').evaluate_all('els=>els.length===4 && els.every(e=>e.naturalWidth>0)')
     assert p.request.get('http://127.0.0.1:4182/references/').status==404
     go('contact/')
     assert p.locator('form button').evaluate('e=>getComputedStyle(e).backgroundColor')=='rgb(50, 100, 171)'

@@ -181,7 +181,7 @@ if ("IntersectionObserver" in window) {
   });
   document
     .querySelectorAll(
-      "main h2,main .stack h2,.rail a,.team article,.area,.step,.scope li:not(.highlights li, details li),.map,form label,footer",
+      "main h2:not(.step h2),.rail a,.team article,.area,.scope li:not(.highlights li, details li),.map,form label,footer",
     )
     .forEach((el) => reveal.observe(el));
 }
@@ -333,3 +333,56 @@ if (contact)
     link.click();
     link.remove();
   };
+// A native document scroll drives both directions; never capture wheel or touch.
+const journey = document.querySelector(".journey");
+if (journey) {
+  const steps = [...journey.querySelectorAll(".step")];
+
+  let current = -1,
+    frame,
+    pin,
+    stride;
+  function sync() {
+    frame = 0;
+    if (!journey.classList.contains("pinned")) return;
+    const index = Math.max(
+      0,
+      Math.min(
+        steps.length - 1,
+        Math.floor((pin - journey.getBoundingClientRect().top) / stride),
+      ),
+    );
+    if (current === index) return;
+    steps[current]?.removeAttribute("aria-current");
+    steps[index].setAttribute("aria-current", "step");
+    current = index;
+  }
+  function layout() {
+    journey.classList.remove("pinned");
+    steps[current]?.removeAttribute("aria-current");
+    current = -1;
+    if (reduced.matches) return;
+    const available = window.innerHeight - (window.innerWidth < 900 ? 48 : 0);
+    const height = Math.max(...steps.map((step) => step.offsetHeight));
+    if (height > available) return;
+    pin = window.innerHeight - available + (available - height) / 2;
+    stride = Math.round(available * 0.76);
+    journey.style.setProperty("--pin", `${pin}px`);
+    journey.style.setProperty("--stage", `${height}px`);
+    journey.style.setProperty("--travel", `${stride * steps.length}px`);
+    journey.classList.add("pinned");
+    sync();
+  }
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!frame) frame = requestAnimationFrame(sync);
+    },
+    { passive: true },
+  );
+  window.addEventListener("resize", layout);
+  reduced.addEventListener("change", layout);
+  window.addEventListener("pageshow", layout);
+  document.fonts.ready.then(layout);
+  layout();
+}
