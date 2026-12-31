@@ -114,10 +114,22 @@ with sync_playwright() as pw:
     assert not p.locator("main > :first-child img").count()
     assert p.locator(".title-band h1").is_visible()
     assert not p.get_by_text("Explore our expertise", exact=True).count()
-    panels = p.locator("#areas").get_by_role("region")
-    assert panels.count() == 2
-    for el in panels.all():
-        assert el.evaluate("e=>e.scrollHeight<=e.clientHeight+1")
+    for route in ("expertise/", "core/"):
+        go(route)
+        rows = p.locator("#areas summary")
+        assert [x.strip() for x in rows.all_text_contents()] == [
+            "Financial Management",
+            "Supply Chain Management",
+        ]
+        assert not p.locator("#areas details[open]").count()
+        for row in rows.all():
+            assert row.evaluate("e=>e.getBoundingClientRect().bottom<=innerHeight")
+            row.click()
+            panel = p.locator("#areas details[open] .area-copy")
+            panel.wait_for()
+            assert panel.locator("li").count() == 7
+            row.press("Enter")
+            p.locator("#areas details[open]").wait_for(state="detached")
     go("team/")
     assert not p.locator("main > :first-child img").count()
     assert p.locator(".title-band h1").is_visible()
@@ -148,9 +160,12 @@ with sync_playwright() as pw:
         and not p.locator(".title-band img").count()
     )
     assert p.locator(".step").count() == 4
-    assert p.locator(".step img").evaluate_all(
-        "els=>els.length===4 && els.every(e=>e.naturalWidth>0)"
-    )
+    assert p.locator(".step h3").all_text_contents() == [
+        "Understand",
+        "Design",
+        "Deliver",
+        "Sustain",
+    ]
     assert p.request.get("http://127.0.0.1:4182/references/").status == 404
     go("contact/")
     assert (

@@ -2,16 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#374151" />
     <title>Areas of Expertise | ACCESSA</title>
     <meta
       name="description"
       content="Hands-on finance and supply chain expertise for industrial companies in Switzerland, Germany and Austria."
     />
     <meta property="og:image" content="https://accessa.ch/img/slide04.webp" />
-    <link rel="stylesheet" href="/site.css?v=loop31" />
+    <link rel="stylesheet" href="/site.css?v=aligned42" />
     <script defer src="/vendor/framer-motion-mini.js"></script>
-    <script defer src="/site.js?v=loop31"></script>
+    <script defer src="/site.js?v=aligned42"></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -61,11 +62,11 @@
       </section>
       <section class="listing" id="areas" aria-label="Areas of Expertise">
         <div class="areas">
-          <article class="area">
-            <div class="area-heading">
-              <h2>Financial Management</h2>
+          <details class="area">
+            <summary>
               <img src="/img/financial_management.webp" alt="" />
-            </div>
+              <h2>Financial Management</h2>
+            </summary>
             <div
               class="area-copy"
               role="region"
@@ -133,12 +134,12 @@
                 </li>
               </ul>
             </div>
-          </article>
-          <article class="area">
-            <div class="area-heading">
-              <h2>Supply Chain Management</h2>
+          </details>
+          <details class="area">
+            <summary>
               <img src="/img/supply_chain_management.webp" alt="" />
-            </div>
+              <h2>Supply Chain Management</h2>
+            </summary>
             <div
               class="area-copy"
               role="region"
@@ -203,7 +204,7 @@
                 </li>
               </ul>
             </div>
-          </article>
+          </details>
         </div>
       </section>
     </main>

@@ -2,16 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#374151" />
     <title>Contact | ACCESSA</title>
     <meta
       name="description"
       content="Hands-on finance and supply chain expertise for industrial companies in Switzerland, Germany and Austria."
     />
     <meta property="og:image" content="https://accessa.ch/img/slide04.webp" />
-    <link rel="stylesheet" href="/site.css?v=steps22" />
+    <link rel="stylesheet" href="/site.css?v=aligned42" />
     <script defer src="/vendor/framer-motion-mini.js"></script>
-    <script defer src="/site.js?v=steps22"></script>
+    <script defer src="/site.js?v=aligned42"></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -64,15 +65,26 @@
           enctype="text/plain"
         >
           <label
-            >Name<input autocomplete="name" required="" name="name" /></label
+            >Name *<input
+              placeholder="Please enter"
+              autocomplete="name"
+              required=""
+              name="name" /></label
           ><label
-            >Email<input
+            >Email *<input
+              placeholder="Please enter"
               type="email"
               autocomplete="email"
               required=""
               name="mail" /></label
-          ><label>Subject<input name="title" /></label
-          ><label>Message<textarea rows="5" name="message"></textarea></label
+          ><label
+            >Subject<input placeholder="Please enter" name="title" /></label
+          ><label
+            >Message<textarea
+              placeholder="Please enter"
+              rows="5"
+              name="message"
+            ></textarea></label
           ><button class="cta">Send</button>
         </form>
       </section>

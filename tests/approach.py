@@ -18,12 +18,7 @@ with sync_playwright() as pw:
             p.locator("header").evaluate("e=>getComputedStyle(e).borderRadius") == "0px"
         )
 
-    go("approach/")
-    p.wait_for_timeout(800)
-    assert p.evaluate(
-        "document.querySelector('.journey').nextElementSibling.classList.contains('highlights')"
-    )
-    for w, h in [
+    for width, height in [
         (320, 568),
         (360, 780),
         (375, 667),
@@ -35,50 +30,31 @@ with sync_playwright() as pw:
         (1440, 900),
         (3840, 2160),
     ]:
-        p.set_viewport_size(dict(width=w, height=h))
-        p.wait_for_timeout(100)
-        top, step = p.evaluate(
-            """()=>{const j=document.querySelector('.journey'),stage=j.firstElementChild;return [scrollY+j.getBoundingClientRect().top-parseFloat(getComputedStyle(stage).top),(j.offsetHeight-stage.offsetHeight)/3]}"""
+        p.set_viewport_size(dict(width=width, height=height))
+        go("approach/")
+        assert p.locator(".step h3").all_text_contents() == [
+            "Understand",
+            "Design",
+            "Deliver",
+            "Sustain",
+        ]
+        assert p.locator(".step small").all_text_contents() == ["01", "02", "03", "04"]
+        assert not p.locator(".step img, .step button, .step[aria-hidden=true]").count()
+        boxes = p.locator(".step, .highlights").evaluate_all(
+            "els => els.map(e => e.getBoundingClientRect().toJSON())"
         )
-        assert top is not None and step > 0, (w, top, step)
-        if w >= 900:
-            assert p.locator(".step").evaluate_all("""steps=>steps.every(step=>{
-                const rem=parseFloat(getComputedStyle(document.documentElement).fontSize);
-                return step.offsetWidth<=52*rem && step.querySelector('img').offsetWidth<=20*rem &&
-                    parseFloat(getComputedStyle(step.querySelector('h2')).fontSize)<=2.75*rem;
-            })"""), w
-        for i in [0, 1, 2, 3, 2, 1, 0]:
-            p.evaluate(
-                'y=>window.scrollTo({top:y,behavior:"instant"})',
-                top + i * step,
-            )
-            p.wait_for_timeout(90)
-            assert (
-                p.locator(".step[aria-current] h2").inner_text()
-                == ["Understand", "Design", "Deliver", "Sustain"][i]
-            ), (w, i)
-            box = p.locator(".step[aria-current]").bounding_box()
-            assert box["y"] >= -1 and box["y"] + box["height"] <= h + 1, (w, box)
-            if i == 3 and w in [360, 1440]:
-                p.wait_for_timeout(680)
-                assert p.locator(".step").evaluate_all(
-                    "els=>els.filter(e=>getComputedStyle(e).opacity>0).length===1"
-                )
-                if "SHOTS" in os.environ:
-                    p.screenshot(path=os.environ["SHOTS"] + str(w) + ".jpg")
-        print(w, "ok")
-    p.set_viewport_size(dict(width=360, height=780))
-    p.wait_for_timeout(150)
-    p.evaluate('scrollTo({top:0,behavior:"instant"})')
-    p.wait_for_timeout(100)
-    for direction, i in [(1, 0), (1, 1), (1, 2), (1, 3), (-1, 2), (-1, 1), (-1, 0)]:
-        p.mouse.wheel(0, 1800 * direction)
-        p.wait_for_timeout(700)
-        assert (
-            p.locator(".step[aria-current] h2").inner_text()
-            == ["Understand", "Design", "Deliver", "Sustain"][i]
-        ), i
-    p.emulate_media(reduced_motion="reduce")
-    p.locator(".listing .cta").click()
+        values = boxes.pop()
+        assert len(set(b["x"] for b in boxes)) == (1 if width <= 980 else 2), width
+        assert max(b["bottom"] for b in boxes) + 16 <= values["top"]
+        items = p.locator(".highlights li").evaluate_all(
+            "els => els.map(e => e.getBoundingClientRect().toJSON())"
+        )
+        assert len(items) == 4
+        columns = 1 if width < 600 else 2 if width < 1200 else 4
+        assert len({b["left"] for b in items}) == columns, width
+        assert max(b["width"] for b in items) - min(b["width"] for b in items) < 1
+        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        print(width, "OK")
+    p.locator("main .cta").click()
     p.wait_for_url("**/#services")
     assert not errors, errors

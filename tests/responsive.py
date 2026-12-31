@@ -34,6 +34,9 @@ with sync_playwright() as pw:
         (768, 1024),
         (899, 420),
         (900, 600),
+        (591, 1199),
+        (980, 1990),
+        (981, 1990),
         (981, 768),
         (1024, 768),
         (1440, 900),
@@ -50,6 +53,33 @@ with sync_playwright() as pw:
     ]
     for path in pages:
         go(path)
+        # Measure short pages before opening disclosures can mask empty space.
+        for w, h in sizes:
+            p.set_viewport_size(dict(width=w, height=h))
+            gaps = p.evaluate("""() => {
+                const end = document.querySelector('main > :last-child').getBoundingClientRect();
+                const footer = document.querySelector('footer').getBoundingClientRect();
+                const gaps = [footer.top - end.bottom, innerHeight - footer.bottom,
+                    document.documentElement.scrollHeight - scrollY - footer.bottom];
+                const link = document.querySelector('#services .textlink');
+                if (link) {
+                    const rail = document.querySelector('.rail');
+                    const photos = [...rail.querySelectorAll('img')].map(e=>e.getBoundingClientRect());
+                    for (const key of ['top','bottom','width','height']) {
+                        const values = photos.map(p=>p[key]);
+                        gaps.push(Math.max(...values)-Math.min(...values));
+                    }
+                    const gap = parseFloat(getComputedStyle(rail).columnGap);
+                    const count = (rail.clientWidth + gap)/(photos[0].width + gap);
+                    gaps.push(Math.abs(count-Math.round(count))*photos[0].width);
+                    const first = document.querySelector('footer summary');
+                    gaps.push(first.getBoundingClientRect().top - link.getBoundingClientRect().bottom
+                        - Math.max(72, innerWidth * .05));
+                }
+                return gaps;
+            }""")
+            if max(gaps) > 1:
+                errors.append((path, w, 'empty space before/after footer', gaps))
         p.evaluate(
             'document.querySelectorAll("main details,footer details").forEach(d=>d.open=true)'
         )
@@ -64,9 +94,16 @@ with sync_playwright() as pw:
             }
             for(const ul of document.querySelectorAll('.highlights')){
               const items=[...ul.children].map(box);
-              if(innerWidth<1120 && (getComputedStyle(ul).listStyleType!=="square" || items.some((b,i)=>Math.abs(b.left-items[0].left)>1||i&&b.top<items[i-1].bottom)))issues.push('misaligned');
-              if(innerWidth>=1440&&items.some(b=>Math.abs(items[0].top-b.top)>1))issues.push('wrap');
+              const cols=ul.closest('.listing') ? (innerWidth<600?1:innerWidth<1200?2:4) :
+                ul.closest('.benefits') || innerWidth<900 ? 1 : items.length;
+              if(getComputedStyle(ul).backgroundColor!=='rgb(245, 247, 250)') issues.push('missing grouping');
+              items.forEach((b,i)=>{
+                const marker=getComputedStyle(ul.children[i],'::before');
+                if(!(parseFloat(marker.width)>0) || marker.height!==marker.width) issues.push('missing square');
+                if(Math.abs(b.left-items[i%cols].left)>1 || Math.abs(b.top-items[i-i%cols].top)>1 || (i>=cols && b.top<items[i-cols].bottom)) issues.push('misaligned values');
+              });
             }
+            if(document.querySelector('.benefits') && document.querySelectorAll('.benefits .highlights').length!==2) issues.push('missing benefits');
             return issues}""")
             if bad:
                 errors.append((path, w, bad))
